@@ -984,6 +984,10 @@
 	<collectible id="256">
 		<info text="Consumes the currently held trinket and grants its golden effect as a permanent passive effect"/>
 	</collectible>
+	<collectible id="257">
+		<info text="Spawns 4 random horse pills on pickup"/>
+		<info text="Identifies all pills while held"/>
+	</collectible>
 </collectibles>
 
 <trinkets>

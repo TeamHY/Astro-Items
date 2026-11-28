@@ -1000,6 +1000,10 @@ Descriptions.collectibles = {
     [256] = {
         { text = "소지중인 장신구를 황금 효과로 흡수" },
     },
+    [257] = {
+        { text = "획득 시 랜덤 말약 4개 소환" },
+        { text = "알약 효과를 알 수 있음" },
+    },
 }
 
 Descriptions.trinkets = {

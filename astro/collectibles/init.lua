@@ -202,6 +202,7 @@ require "astro.collectibles.customs.xenonite"
 require "astro.collectibles.customs.ai-glasses"
 require "astro.collectibles.customs.limbo"
 require "astro.collectibles.customs.molten-core"
+require "astro.collectibles.customs.moms-giant-coin-purse"
 
 --#region PLANETARIUM
 

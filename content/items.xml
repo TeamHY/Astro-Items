@@ -255,6 +255,7 @@
 	<passive cache="tearflag" gfx="AI Glasses.png" quality="5" devilprice="2" shopprice="20" hidden="true" name="AI Glasses" description="Brain accel" id="254" />
 	<passive gfx="Limbo.png" quality="3" devilprice="1" shopprice="15" hidden="true" name="Limbo" description="The smoke of torment rises forever" id="255" />
 	<active gfx="Molten Core.png" quality="4" devilprice="1" shopprice="15" maxcharges="6" hidden="true" name="Molten Core" description="" id="256" />
+	<passive gfx="Mom's Giant Coin Purse.png" quality="3" devilprice="1" shopprice="15" hidden="true" name="Mom's Giant Coin Purse" description="Full of pills" id="257" />
 
 	<!-- 아래부터는 커스텀 장신구 -->
 	<trinket id="1" gfx="Eye of God.png" name="Eye Of God" description="Holy vision" cache="tearflag" />
