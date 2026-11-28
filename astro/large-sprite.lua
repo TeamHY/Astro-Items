@@ -15,6 +15,9 @@ local largeSpriteItems = {
     [Astro.Collectible.GIANT_MARBLE] = {
         renderOffset = Vector(0, 32)
     },
+    [Astro.Collectible.MOMS_GIANT_COIN_PURSE] = {
+        renderOffset = Vector(0, 32)
+    }
 }
 
 Astro:AddCallback(

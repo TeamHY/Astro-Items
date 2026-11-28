@@ -20,9 +20,9 @@ local CIRCUIT_BREAKER_LOSS = 40 -- 한 번에 이 값 이상 떨어지면 이번
 
 local SUCCESS_SOUND = SoundEffect.SOUND_THUMBSUP
 
-local FAIL_SOUND = SoundEffect.SOUND_THUMBS_DOWN
+local FAIL_SOUND = SoundEffect.SOUND_BOSS2INTRO_ERRORBUZZ
 
-local LIQUIDATION_SOUND = SoundEffect.SOUND_ISAACDIES
+local LIQUIDATION_SOUND = SoundEffect.SOUND_THUMBS_DOWN
 
 ---
 
@@ -98,35 +98,27 @@ local function ToSeconds(frames)
 end
 
 Astro:AddCallback(
-    ModCallbacks.MC_PRE_USE_ITEM,
-    ---@param collectibleID CollectibleType
-    ---@param rngObj RNG
-    ---@param playerWhoUsedItem EntityPlayer
-    function(_, collectibleID, rngObj, playerWhoUsedItem)
-        local data = GetData(playerWhoUsedItem)
-
-        if data.CircuitBreaker then
-            Astro:ShowNotification("손실률이 너무 커서 이번 스테이지 동안 사용이 중단되었습니다 (서킷브레이커)", FAIL_COLOR)
-            return true
-        end
-
-        local remaining = data.LockUntil - Game():GetFrameCount()
-
-        if remaining > 0 then
-            Astro:ShowNotification("매매가 중지된 상태입니다 (" .. ToSeconds(remaining) .. "초 남음)", FAIL_COLOR)
-            return true
-        end
-    end,
-    ITEM_ID
-)
-
-Astro:AddCallback(
     ModCallbacks.MC_USE_ITEM,
     ---@param collectibleID CollectibleType
     ---@param rngObj RNG
     ---@param playerWhoUsedItem EntityPlayer
     function(_, collectibleID, rngObj, playerWhoUsedItem)
         local data = GetData(playerWhoUsedItem)
+        local remaining = data.LockUntil - Game():GetFrameCount()
+
+        if data.CircuitBreaker or remaining > 0 then
+            if data.CircuitBreaker then
+                Astro:ShowNotification("손실률이 너무 커서 이번 스테이지 동안 사용이 중단되었습니다 (서킷브레이커)", FAIL_COLOR)
+            else
+                Astro:ShowNotification("매매가 중지된 상태입니다 (" .. ToSeconds(remaining) .. "초 남음)", FAIL_COLOR)
+            end
+
+            return {
+                Discharge = false,
+                Remove = false,
+                ShowAnim = false,
+            }
+        end
 
         if rngObj:RandomFloat() < SUCCESS_CHANCE then
             local flags = UseFlag.USE_NOANIM | UseFlag.USE_NOCOSTUME | UseFlag.USE_NOANNOUNCER
