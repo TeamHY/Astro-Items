@@ -257,6 +257,7 @@
 	<active gfx="Molten Core.png" quality="4" devilprice="1" shopprice="15" maxcharges="6" hidden="true" name="Molten Core" description="" id="256" />
 	<passive gfx="Mom's Giant Coin Purse.png" quality="3" devilprice="1" shopprice="15" hidden="true" name="Mom's Giant Coin Purse" description="Full of pills" id="257" />
 	<passive tags="baby" gfx="Bisque Doll.png" quality="3" devilprice="2" shopprice="15" hidden="true" name="Bisque Doll" description="Cursed doll" id="258" />
+	<active gfx="Leverage.png" quality="3" devilprice="1" shopprice="15" maxcharges="4" hidden="true" name="Leverage" description="High risk, high return" id="259" />
 
 	<!-- 아래부터는 커스텀 장신구 -->
 	<trinket id="1" gfx="Eye of God.png" name="Eye Of God" description="Holy vision" cache="tearflag" />

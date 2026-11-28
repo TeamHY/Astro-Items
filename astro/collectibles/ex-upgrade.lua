@@ -102,6 +102,7 @@ Astro.UPGRADE_LIST = {
     [CollectibleType.COLLECTIBLE_SMELTER] = { Id = Astro.Collectible.MOLTEN_CORE, Chance = 0.5 },
     [CollectibleType.COLLECTIBLE_MOMS_COIN_PURSE] = { Id = Astro.Collectible.MOMS_GIANT_COIN_PURSE, Chance = 0.3 },
     [CollectibleType.COLLECTIBLE_VOODOO_HEAD] = { Id = Astro.Collectible.BISQUE_DOLL, Chance = 0.3 },
+    [CollectibleType.COLLECTIBLE_CROOKED_PENNY] = { Id = Astro.Collectible.LEVERAGE, Chance = 0.5 },
 }
 
 ---

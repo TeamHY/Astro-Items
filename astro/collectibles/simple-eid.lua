@@ -1009,6 +1009,11 @@ Descriptions.collectibles = {
         { text = "저주방 위치 표시" },
         { text = "Conjoined 세트 포함" },
     },
+    [259] = {
+        { text = "50% 확률로 방 안의 보상 4배" },
+        { text = "실패 시 이번 스테이지 공격력 배율 10~50% 감소" },
+        { text = "누적 감소율 50% 초과 시 아이템 제거, 행운 -10" },
+    },
 }
 
 Descriptions.trinkets = {

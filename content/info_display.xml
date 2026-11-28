@@ -993,6 +993,11 @@
 		<info text="Reveals the location of Curse Rooms on the floor"/>
 		<info text="Counts toward the Conjoined transformation"/>
 	</collectible>
+	<collectible id="259">
+		<info text="50% chance to quadruple the rewards in the room"/>
+		<info text="On failure, lowers the damage multiplier by 10~50% for the floor"/>
+		<info text="Over 50% total loss removes the item and gives -10 Luck permanently"/>
+	</collectible>
 </collectibles>
 
 <trinkets>
