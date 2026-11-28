@@ -78,4 +78,7 @@
     <sound name="DialogueTyping">
         <sample weight="1" path="dialogue-typing.wav" />
     </sound>
+    <sound name="OnionCrit">
+        <sample weight="1" path="onion_crit.wav" />
+    </sound>
 </sounds>

@@ -67,6 +67,7 @@ Astro:AddCallback(
     function(_, player, collectibleType)
         if collectibleType == Astro.Collectible.LIBRA_EX and Astro:IsFirstAdded(collectibleType) then
             Astro.Data.ChubbySet = Astro.Data.ChubbySet + 1
+            Astro.TransformationOnion:AddCount()
 
             if Astro.Data.ChubbySet == 3 then
                 local Flavor

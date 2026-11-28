@@ -126,4 +126,6 @@
     </entity>
     <entity name="AI Glasses Particles" anm2path="ai_glasses_particle.anm2" id="1000" variant="3123" subtype="0" collisionMass="0" friction="1">
     </entity>
+    <entity name="Onion Crit" anm2path="onion_crit.anm2" id="1000" variant="3124" subtype="0" collisionMass="0" friction="1">
+    </entity>
 </entities>
