@@ -988,6 +988,11 @@
 		<info text="Spawns 4 random horse pills on pickup"/>
 		<info text="Identifies all pills while held"/>
 	</collectible>
+	<collectible id="258">
+		<info text="Grants the Voodoo Head and 2Spooky effects"/>
+		<info text="Reveals the location of Curse Rooms on the floor"/>
+		<info text="Counts toward the Conjoined transformation"/>
+	</collectible>
 </collectibles>
 
 <trinkets>

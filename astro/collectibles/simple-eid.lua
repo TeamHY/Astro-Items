@@ -1004,6 +1004,11 @@ Descriptions.collectibles = {
         { text = "획득 시 랜덤 말약 4개 소환" },
         { text = "알약 효과를 알 수 있음" },
     },
+    [258] = {
+        { text = "Voodoo Head, 2Spooky 효과" },
+        { text = "저주방 위치 표시" },
+        { text = "Conjoined 세트 포함" },
+    },
 }
 
 Descriptions.trinkets = {
