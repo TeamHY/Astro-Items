@@ -131,7 +131,7 @@
 	<passive cache="all" gfx="Amazing Chaos Scroll of Goodness.png" quality="5" devilprice="2" shopprice="30" hidden="true" name="Amazing Chaos Scroll of Goodness" tags="summonable tearsup" description="Normalization" id="130" />
 	<active cache="all" gfx="Albireo.png" quality="3" devilprice="1" maxcharges="6" shopprice="3" name="Albireo" description="Hitotsu ni narenai rensei" id="131" />
 	<passive cache="firedelay" gfx="Copernicus.png" quality="4" devilprice="2" shopprice="40" name="Copernicus" tags="summonable" description="Heliocentrism" id="132" />
-	<passive cache="damage luck firedelay" gfx="RGB.png" quality="2" devilprice="2" shopprice="25" name="RGB" description="Could you turn off the lights?" id="133" />
+	<passive cache="damage luck firedelay speed" gfx="RGB.png" quality="2" devilprice="2" shopprice="25" name="RGB" description="Could you turn off the lights?" id="133" />
 	<passive gfx="Abortion.png" quality="4" devilprice="2" shopprice="30" name="Abortion" description="Fetus tears" id="134" />
 	<familiar tags="baby" gfx="Snake-Eyes Poplar.png" quality="2" devilprice="1" shopprice="10" name="Snake-Eyes Poplar" description="Born from the Original Sinful Spoil" id="135" />
 	<active gfx="Staff of Ainz Ooal Gown.png" hidden="true" quality="4" devilprice="2" initcharge="0" maxcharges="100" shopprice="25" name="Staff of Ainz Ooal Gown" description="Let's go, testament to our guild" id="136" />
