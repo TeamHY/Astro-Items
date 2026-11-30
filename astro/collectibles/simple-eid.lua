@@ -1001,18 +1001,22 @@ Descriptions.collectibles = {
         { text = "소지중인 장신구를 황금 효과로 흡수" },
     },
     [257] = {
-        { text = "획득 시 랜덤 말약 4개 소환" },
-        { text = "알약 효과를 알 수 있음" },
+        { text = "랜덤 <color=0xFF00FFFF>말<color=0xFFFFFFFF>약 4개 드롭" },
+        { text = "미사용 알약 식별 가능" },
     },
     [258] = {
-        { text = "Voodoo Head, 2Spooky 효과" },
-        { text = "저주방 위치 표시" },
-        { text = "Conjoined 세트 포함" },
+        { text = "<color=0xFFC9FF00>부두 머리<color=0xFFFFFFFF>, <color=0xFFC9FF00>넘나 무서운 것<color=0xFFFFFFFF> 효과 적용" },
+        { text = "맵에 저주방 위치 표시" },
     },
     [259] = {
-        { text = "50% 확률로 방 안의 보상 4배" },
-        { text = "실패 시 이번 스테이지 공격력 배율 10~50% 감소" },
-        { text = "누적 감소율 50% 초과 시 아이템 제거, 행운 -10" },
+        { text = "50% 확률로 방 안의 픽업/아이템 4배 복제" },
+        { text = "<arrow>실패 시 그 스테이지에서 공격력 배율 10~50% 감소" },
+        { text = "누적 감소율 50% 초과 시 아이템 제거, 행운 <color=0xFFF7513B>-10" },
+    },
+    [260] = {
+        { text = "적 처치 시 증발성 동전 드롭" },
+        { text = "상점/비밀방 미니보스 미등장" },
+        { text = "열쇠 없이 상점 입장 가능" },
     },
 }
 

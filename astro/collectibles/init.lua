@@ -205,6 +205,7 @@ require "astro.collectibles.customs.molten-core"
 require "astro.collectibles.customs.moms-giant-coin-purse"
 require "astro.collectibles.customs.bisque-doll"
 require "astro.collectibles.customs.leverage"
+require "astro.collectibles.customs.birthright-keeper"
 
 --#region PLANETARIUM
 

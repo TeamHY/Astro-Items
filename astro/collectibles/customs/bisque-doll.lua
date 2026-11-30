@@ -17,21 +17,15 @@ Astro:AddCallback(
                 "비스크 돌",
                 "저주받은 인형",
                 "{{Collectible599}} Voodoo Head와 {{Collectible554}} 2Spooky 효과가 적용됩니다." ..
-                "#{{CursedRoom}} 스테이지의 저주방 위치를 보여줍니다." ..
-                "#Conjoined 세트에 포함됩니다.",
-                -- 중첩 시
-                "중첩 시 Conjoined 세트 카운트가 중첩된 수만큼 증가"
+                "#{{CursedRoom}} 스테이지의 저주방 위치를 보여줍니다."
             )
 
             Astro.EID:AddCollectible(
                 ITEM_ID,
                 "Bisque Doll", "",
                 "{{Collectible599}} Grants the Voodoo Head and {{Collectible554}} 2Spooky effects" ..
-                "#{{CursedRoom}} Reveals the location of Curse Rooms on the floor" ..
-                "#Counts toward the Conjoined transformation",
-                -- Stacks
-                "Each copy counts toward the Conjoined transformation",
-                "en_us"
+                "#{{CursedRoom}} Reveals the location of Curse Rooms on the floor",
+                nil, "en_us"
             )
         end
     end
