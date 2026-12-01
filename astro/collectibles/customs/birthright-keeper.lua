@@ -88,11 +88,13 @@ Astro:AddCallback(
             local numCoins = 0
             local maxCoins = 8
             local timeout = 0
+            local penalty = false
             local rng = npc:GetDropRNG()
 
             if not success then
                 if rng:RandomFloat() < 0.2 then
                     success = true
+                    penalty = true
                     maxCoins = 1
                 end
             end
@@ -100,13 +102,13 @@ Astro:AddCallback(
 
             if not npc:IsBoss() then
                 numCoins = npc:IsChampion() and 2 or 1
-                timeout = 60
+                timeout = penalty and 30 or 60
             else
                 local floor = level:GetAbsoluteStage()
                 floor = level:IsAltStage() and floor + 1 or floor
                 numCoins = math.ceil(npc.MaxHitPoints / (floor * 10.0 + 38.0))
                 numCoins = math.max(numCoins, 1)
-                timeout = 90
+                timeout = penalty and 60 or 90
             end
             numCoins = math.min(numCoins, maxCoins)
 
