@@ -17,7 +17,7 @@ Astro:AddCallback(
                 Astro.Collectible.VENUS_EX,
                 "초 금성",
                 "미인이시네요",
-                "{{Collectible591}} Venus 효과 발동:" ..
+                "{{Collectible591}} Venus 효과 적용:" ..
                 "#{{IND}}↑ {{Heart}}최대 체력 +1" ..
                 "#{{IND}}{{HealingRed}} 체력을 1칸 회복합니다." ..
                 "#{{IND}}{{Charm}} 캐릭터와 가까이 있는 적을 매혹시킵니다." ..

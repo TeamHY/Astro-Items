@@ -61,7 +61,7 @@ Astro:AddCallback(
                 Astro.Collectible.WITCHCRAFT,
                 "위치크래프트",
                 "마법 의뢰 받습니다",
-                "{{Collectible451}} Tarot Cloth 효과 발동:" ..
+                "{{Collectible451}} Tarot Cloth 효과 적용:" ..
                 "#{{IND}}{{Card}} 카드를 하나 드랍합니다." ..
                 "#{{IND}} 타로 타입 카드에 추가적인 효과를 부여합니다." ..
                 "#{{IND}}!!! 일부 카드의 추가적인 효과는 {{Collectible286}}Blank Card로 사용 시 적용되지 않거나 약화됩니다." ..

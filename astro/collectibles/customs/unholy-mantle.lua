@@ -8,7 +8,7 @@ Astro:AddCallback(
                 Astro.Collectible.UNHOLY_MANTLE,
                 "불경스런 망토",
                 "타락한 방패",
-                "{{Collectible313}} Holy Mantle 효과 발동:" ..
+                "{{Collectible313}} Holy Mantle 효과 적용:" ..
                 "#{{IND}}{{HolyMantleSmall}} 피격 시 방당 1회 한정으로 피해를 무시합니다." ..
                 "#!!! 헌혈류 피격은 막아주지 않습니다."
             )

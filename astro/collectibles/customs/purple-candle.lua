@@ -11,7 +11,7 @@ Astro:AddCallback(
                 Astro.Collectible.PURPLE_CANDLE,
                 "보라 양초",
                 "저주 면역 + 개안",
-                "{{Collectible260}} Black Candle 효과 발동:" ..
+                "{{Collectible260}} Black Candle 효과 적용:" ..
                 "#{{IND}}↑ {{BlackHeart}}블랙하트 +1" ..
                 "#{{IND}}↑ {{DevilChanceSmall}}악마/천사방 확률 +15%" ..
                 "#{{IND}}{{CurseCursedSmall}} 스테이지에 입장할 때 저주에 걸리지 않습니다." ..

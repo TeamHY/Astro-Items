@@ -19,7 +19,7 @@ Astro:AddCallback(
                 "개방",
                 "{{TearsSmall}} 방 클리어 시 연사(고정) +0.05" ..
                 "#{{ArrowGrayRight}} 스테이지 진입 시 초기화됩니다." ..
-                "#{{Collectible597}} Neptunus 효과 발동:" ..
+                "#{{Collectible597}} Neptunus 효과 적용:" ..
                 "#{{IND}}{{Chargeable}} 공격하지 않으면 눈물을 충전합니다." ..
                 "#{{IND}} 공격 시 충전한 눈물을 한번에 발사합니다.",
                 -- 중첩 시

@@ -11,7 +11,7 @@ Astro:AddCallback(
                 Astro.Collectible.PLUTO_EX,
                 "초 명왕성",
                 "모두 크기 감소",
-                "{{Collectible598}} Pluto 효과 발동:" ..
+                "{{Collectible598}} Pluto 효과 적용:" ..
                 "#{{IND}}↑ {{TearsSmall}}연사 +0.7" ..
                 "#{{IND}} 캐릭터와 크기가 대폭 작아집니다." ..
                 "#{{Shrink}} 방 입장 시 5초간 그 방의 적이 작아지며 작아진 적은 밟아 죽일 수 있습니다."

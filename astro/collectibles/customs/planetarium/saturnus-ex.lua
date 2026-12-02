@@ -19,7 +19,7 @@ Astro:AddCallback(
                 Astro.Collectible.SATURNUS_EX,
                 "초 토성",
                 "눈물 방어막",
-                "{{Collectible595}} Saturnus 효과 발동:" ..
+                "{{Collectible595}} Saturnus 효과 적용:" ..
                 "#{{IND}} 캐릭터 주변에 하얀 고리가 생기며 방 입장 시 고리를 따라 움직이는 눈물이 7개 생성됩니다." ..
                 "#{{IND}} 하얀 고리의 눈물은 캐릭터의 공격력 x1.5 +5의 피해를 줍니다." ..
                 "#{{IND}} 고리에 적의 탄환이 닿을 시 확률적으로 13초동안 고리를 따라 회전합니다." ..

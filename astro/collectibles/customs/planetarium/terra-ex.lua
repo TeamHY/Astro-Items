@@ -20,7 +20,7 @@ Astro:AddCallback(
                 "이 땅으로 돌아가",
                 "{{Timer}} 방 입장 시:" ..
                 "#{{IND}}{{ArrowUpDown}} {{DamageSmall}}공격력 배율 x" .. MIN_DAMAGE_MULTIPLIER .. " ~ x" .. MAX_DAMAGE_MULTIPLIER ..
-                "#{{Collectible592}} Terra 효과 발동:" ..
+                "#{{Collectible592}} Terra 효과 적용:" ..
                 "#{{IND}}↑ {{DamageSmall}}공격력 +1" ..
                 "#{{IND}} 공격이 확률적으로 장애물을 부숩니다." ..
                 "#{{IND}} 눈물을 발사할 때마다 눈물 공격력이 x0.5~x2.0로 증감하며 공격이 적을 더욱 밀쳐냅니다." ..

@@ -16,15 +16,18 @@ Astro:AddCallback(
                 ITEM_ID,
                 "비스크 돌",
                 "저주받은 인형",
-                "{{Collectible599}} Voodoo Head와 {{Collectible554}} 2Spooky 효과가 적용됩니다." ..
-                "#{{CursedRoom}} 스테이지의 저주방 위치를 보여줍니다."
+                "{{Fear}} 캐릭터와 가까이 있는 적을 도망가게 합니다." ..
+                "#{{CursedRoom}} 가능한 경우 스테이지에 저주방이 1개 더 생성되며 맵에 저주방의 위치를 보여줍니다." ..
+                "#{{CursedRoom}} 저주방의 구조가 특수하게 변경되며 변경된 저주방에서 {{Coin}}동전이 제공됩니다."
             )
 
             Astro.EID:AddCollectible(
                 ITEM_ID,
                 "Bisque Doll", "",
-                "{{Collectible599}} Grants the Voodoo Head and {{Collectible554}} 2Spooky effects" ..
-                "#{{CursedRoom}} Reveals the location of Curse Rooms on the floor",
+                "{{Fear}} Fears enemies in a small radius around Isaac" ..
+                "#{{CursedRoom}} Spawns an additional Curse Room each floor and reveals its locations on the map" ..
+                "#Improves Curse Room layouts and rewards" ..
+                "#{{Coin}} Spawns a coin in every Curse Room",
                 nil, "en_us"
             )
         end

@@ -20,7 +20,7 @@ Astro:AddCallback(
                 "{{Timer}} 획득 시 30초 동안:" ..
                 "#{{IND}}{{Collectible33}} The Bible을 사용하며 비행 능력을 얻습니다." ..
                 "#{{IND}}{{Collectible390}} Seraphim 패밀리어를 소환합니다." ..
-                "#{{Collectible594}} Jupiter 효과 발동:" ..
+                "#{{Collectible594}} Jupiter 효과 적용:" ..
                 "#{{IND}}↓ {{SpeedSmall}}이동속도 -0.3" ..
                 "#{{IND}}{{Poison}} 이동하지 않으면 이동속도가 0.5 증가하며, 증가한 상태에서 이동 시 공격력 x0.5의 독가스를 발사하고 이동속도가 다시 감소합니다." ..
                 "#{{IND}}캐릭터가 독구름에 면역이 됩니다." ..
