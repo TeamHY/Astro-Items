@@ -1,4 +1,4 @@
-<players root="gfx/characters/costumes/"
+1<players root="gfx/characters/costumes/"
     portraitroot="gfx/ui/stage/"
     nameimageroot="gfx/ui/boss/">
     <player name="Leah" skin="character_leah.png" hp="2"
