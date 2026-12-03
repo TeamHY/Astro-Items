@@ -12,9 +12,11 @@ Astro:AddCallback(
                 "술병",
                 "그의 낙",
                 "↑ {{TearsSmall}}연사 배율 x1.2" ..
-                "#클리어한 방에 다시 입장할 때 " .. string.format("%.2f", ALCOHOL_CHANCE * 100) .. "% 확률로 그 방을 다시 시작합니다.",
+                "#클리어한 방에 다시 입장할 때 " .. string.format("%.2f", ALCOHOL_CHANCE * 100) .. "% 확률로 그 방을 다시 시작합니다." ..
+                "#다시 시작 시 캐릭터가 10초간 무적 상태가 됩니다.",
                 -- 중첩 시
-                "연사 배율 중첩 가능#중첩 시 방 재시작 확률 증가"
+                "연사 배율 중첩 가능" ..
+                "#중첩 시 방 재시작 확률 증가"
             )
 
             Astro.EID:AddCollectible(
@@ -22,9 +24,11 @@ Astro:AddCallback(
                 "Alcohol Bottle",
                 "",
                 "↑ {{Tears}} x1.2 Tears multiplier" ..
-                "#" .. string.format("%.2f", ALCOHOL_CHANCE * 100) .. "% chance to restart a room and respawn all enemies when entering a cleared room",
+                "#" .. string.format("%.2f", ALCOHOL_CHANCE * 100) .. "% chance to restart a room and respawn all enemies when entering a cleared room" ..
+                "#Make Isaac invincible for 10 seconds upon restart",
                 -- Stacks
-                "Tears multiplier stackable#Increases chance of restarting the room when stacked",
+                "Tears multiplier stackable" ..
+                "#Increases chance of restarting the room when stacked",
                 "en_us"
             )
         end
@@ -57,6 +61,7 @@ Astro:AddCallback(
         local currentRoom = level:GetCurrentRoom()
 
         if not currentRoom:IsClear() then return end
+        if currentRoom:GetType() == RoomType.ROOM_BOSS then return end
 
         for i = 1, game:GetNumPlayers() do
             local player = Isaac.GetPlayer(i - 1)
@@ -74,6 +79,17 @@ Astro:AddCallback(
                     local writableRoomDesc = level:GetRoomByIdx(level:GetCurrentRoomIndex())
                     writableRoomDesc.Flags = writableRoomDesc.Flags | RoomDescriptor.FLAG_NO_REWARD
                     currentRoom:Update()
+
+                    player:AnimateCollectible(Astro.Collectible.ALCOHOL_BOTTLE)
+                    player:UseActiveItem(CollectibleType.COLLECTIBLE_BOOK_OF_SHADOWS, UseFlag.USE_NOANIM | UseFlag.USE_NOANNOUNCER)
+
+                    local sfx = SFXManager()
+                    if SoundEffect.SOUND_BOOK_SHADOWS_START and sfx:IsPlaying(SoundEffect.SOUND_BOOK_SHADOWS_START) then
+                        sfx:Stop(SoundEffect.SOUND_BOOK_SHADOWS_START)
+                        sfx:Play(SoundEffect.SOUND_VAMP_GULP)
+                    end
+
+                    break
                 end
             end
         end
