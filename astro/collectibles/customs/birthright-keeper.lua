@@ -76,57 +76,13 @@ Astro:AddCallback(
 
 -- decompiled code by Guantol-Lemat
 Astro:AddCallback(
-    ModCallbacks.MC_POST_NPC_DEATH,
+    ModCallbacks.MC_POST_NPC_INIT,
     ---@param npc EntityNPC
     function(_, npc)
-        if Astro:HasCollectible(Astro.Collectible.BIRTHRIGHT_KEEPER) then
-            local game = Game()
-            local level = game:GetLevel()
-            local roomDesc = level:GetRoomByIdx(level:GetCurrentRoomIndex())
-            local success = npc.SpawnGridIndex >= 0 and roomDesc.VisitedCount == 1 or npc:GetEntityFlags() & EntityFlag.FLAG_AMBUSH ~= 0
+        if not Astro:HasCollectible(Astro.Collectible.BIRTHRIGHT_KEEPER) then return end
+        if npc.Variant > 2 then return end
 
-            local numCoins = 0
-            local maxCoins = 8
-            local timeout = 0
-            local penalty = false
-            local rng = npc:GetDropRNG()
-
-            if not success then
-                if rng:RandomFloat() < 0.2 then
-                    success = true
-                    penalty = true
-                    maxCoins = 1
-                end
-            end
-            if not success then return end
-
-            if not npc:IsBoss() then
-                numCoins = npc:IsChampion() and 2 or 1
-                timeout = penalty and 30 or 60
-            else
-                local floor = level:GetAbsoluteStage()
-                floor = level:IsAltStage() and floor + 1 or floor
-                numCoins = math.ceil(npc.MaxHitPoints / (floor * 10.0 + 38.0))
-                numCoins = math.max(numCoins, 1)
-                timeout = penalty and 60 or 90
-            end
-            numCoins = math.min(numCoins, maxCoins)
-
-            for _ = 1, numCoins do
-                local angle = rng:RandomFloat() * math.pi * 2
-                local speed = rng:RandomFloat() * 3 + 2
-                local velocity = Vector(math.cos(angle), math.sin(angle)) * speed
-                local pickup = game:Spawn(
-                    EntityType.ENTITY_PICKUP,
-                    PickupVariant.PICKUP_COIN,
-                    npc.Position,
-                    velocity,
-                    npc,
-                    0,
-                    npc.InitSeed
-                )
-                pickup:ToPickup().Timeout = timeout
-            end
-        end
-    end
+        npc:Morph(EntityType.ENTITY_SHOPKEEPER, npc.Variant + 3, npc.SubType, -1)
+    end,
+    EntityType.ENTITY_SHOPKEEPER
 )
