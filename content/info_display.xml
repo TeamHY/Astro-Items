@@ -999,7 +999,7 @@
 		<info text="Over 50% total loss removes the item and gives -10 Luck permanently"/>
 	</collectible>
 	<collectible id="260">
-		<info text="Enemies drop coins when killed"/>
+		<info text="Always change the shopkeeper to a special shopkeeper"/>
 		<info text="Greed cannot appear in shops or secret rooms"/>
 		<info text="Shops do not require a key to enter"/>
 	</collectible>
