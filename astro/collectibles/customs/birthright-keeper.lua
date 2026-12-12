@@ -8,7 +8,6 @@ Astro:AddCallback(
                 Astro.Collectible.BIRTHRIGHT_KEEPER,
                 "키퍼의 액자",
                 "더욱 탐욕스러워졌어!",
-                "적 처치 시 2초 후 사라지는 동전을 뿌립니다." ..
                 "#{{Shop}}상점과 {{SecretRoom}}비밀방에서 Greed/Super Greed가 등장하지 않습니다." ..
                 "#이미 Greed를 처치하였을 경우 재입장 시 상점이 복원됩니다." ..
                 "#{{Shop}} 상점을 열쇠 소모 없이 열 수 있습니다."
@@ -17,7 +16,6 @@ Astro:AddCallback(
             Astro.EID:AddCollectible(
                 Astro.Collectible.BIRTHRIGHT_KEEPER,
                 "Keeper's Frame", "",
-                "Enemies drop coins that disappear in 2 seconds" ..
                 "#Greed and Super Greed no longer appear in {{Shop}} Shops or {{SecretRoom}} Secret Rooms" ..
                 "#{{Shop}} Lets Isaac open Shops for free",
                 nil, "en_us"
