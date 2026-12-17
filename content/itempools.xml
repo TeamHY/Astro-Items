@@ -71,7 +71,6 @@
 		<Item Name="Restock Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Sacred Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Forbidden Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Sinful Spoils Struggle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Staff of Ainz Ooal Gown" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="TAANA - Defense Helper" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -87,6 +86,7 @@
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Amplifying Mind" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 	</Pool>
     <Pool Name="greedSecret">
@@ -185,12 +185,10 @@
 
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.6" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.65" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="The Holy Blood and the Holy Grail" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Copernicus" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Sinful Spoils Struggle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -205,6 +203,7 @@
 		<Item Name="Dry Eye Syndrome" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 
 	</Pool>
@@ -257,7 +256,6 @@
 
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.6" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.65" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
@@ -315,12 +313,10 @@
 
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.6" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.65" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="The Holy Blood and the Holy Grail" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Copernicus" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Sinful Spoils Struggle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -335,6 +331,7 @@
 		<Item Name="Dry Eye Syndrome" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 
 	<Pool Name="curse">
@@ -386,12 +383,10 @@
 
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.6" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.65" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="The Holy Blood and the Holy Grail" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Copernicus" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Sinful Spoils Struggle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -406,6 +401,7 @@
 		<Item Name="Dry Eye Syndrome" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 
 	<Pool Name="greedCurse">
@@ -457,7 +453,6 @@
 
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.6" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.65" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
@@ -514,14 +509,12 @@
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="The Holy Blood and the Holy Grail" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Sacred Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Copernicus" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Super Nova" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -538,6 +531,7 @@
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Eye of Michael" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 
 	<Pool Name="bombBum">
@@ -595,14 +589,12 @@
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="The Holy Blood and the Holy Grail" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Sacred Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Copernicus" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Super Nova" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -619,6 +611,7 @@
 
 		<Item Name="Techrapod" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Eye of Michael" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		
 	</Pool>
 	<Pool Name="greedAngel">
@@ -673,7 +666,6 @@
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Cain's Secret Bag" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -759,7 +751,6 @@
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Overwhelming Sinful Spoils" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Terraspark Boots" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -790,7 +781,6 @@
 		<Item Name="Sacred Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Forbidden Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Dad's Box" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Snake-Eyes Poplar" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Abortion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -874,6 +864,7 @@
 		<Item Name="Zoltraak" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		
 		<Item Name="Keeper's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 	<Pool Name="greedTreasure">
 		<Item Name="Cygnus" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -953,7 +944,6 @@
 		<Item Name="Original Sinful Spoils - Snake Eye" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Godtech" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Overwhelming Sinful Spoils" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Terraspark Boots" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1012,7 +1002,6 @@
 
 		<Item Name="Duality - Light and Darkness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Overwhelming Sinful Spoils" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1048,7 +1037,6 @@
 		<Item Name="Forbidden Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Dad's Box" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Akashic Records" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Snake-Eyes Poplar" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Albireo" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1059,136 +1047,7 @@
 
 		<Item Name="KAAEN - Auto Reloader" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="SEERI the Combat Helper" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="TAANA - Defense Helper" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Abortion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Dracoback, the Rideable Dragon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="???'s Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Eve's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Cain's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Hot Potato" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Entoma Vasilissa Zeta" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Strawberry Milk" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Qubit Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Steven's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Apollyon's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Unholy Mantle" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Schrodinger's Cat" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Bonus Potential Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Cracked Bottom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Birth Certificate" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Tainted Lost's Frame" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="False Certificate" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Puzzle Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Graduation Certificate" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Bandage Girl" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Giga Boom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Power Rock Bottom" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Rapid Rock Bottom" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Book of Sun" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Book of Moon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Book of Eclipse" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Book of Lunar Eclipse" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Anorexia Nervosa" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Urinary Incontinence" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Glitched D6" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Flamme's Grimoire" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Pillars of Creation" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="IBN 5100" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Expired Milk" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Lucky Coin Bundle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Stairway to Hell" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Throw Bomb" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-	</Pool>
-
-	<Pool Name="shop">
-		<Item Name="Pure White Heart" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Super Magneto" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Oblivion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Pirate Map" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Omega 321" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Blood Of Hatred" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Morphine" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Ward" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Master's Degree" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Deneb" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Casiopea" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Bachelor's Degree" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Pink Ward" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Eden's Frame" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Isaac's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Lucky Rock Bottom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Judas' Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="The Lost's Frame" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Duality - Light and Darkness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Rite of Aramesir" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Overwhelming Sinful Spoils" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Curse of Aramatir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Cain's Secret Bag" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="The Holy Blood and the Holy Grail" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Terraspark Boots" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Dunnell, the Noble Arms of Light" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Starlit Papillon" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Fallen Orb" Weight="0.25" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Blood Trail" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="My Moon My Man" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Absolut Conjoined" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Spinup Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Bonfire" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Bunny Hop" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Mirror Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Black Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Red Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="WANTED: Seeker of Sinful Spoil" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Calm Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Swift Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Blue Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Lucky Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Quantum Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Restock Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Sacred Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Forbidden Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Dad's Box" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Akashic Records" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="Snake-Eyes Poplar" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Albireo" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Matryoshka" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Samsara" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Reincarnation" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Staff of Ainz Ooal Gown" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-
-		<Item Name="KAAEN - Auto Reloader" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="SEERI the Combat Helper" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="TAANA - Defense Helper" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="TAANA - Defense Helper" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Abortion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Dracoback, the Rideable Dragon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1260,6 +1119,152 @@
 		<Item Name="Retrograde Arcana" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Keeper's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+	</Pool>
+
+	<Pool Name="shop">
+		<Item Name="Pure White Heart" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Super Magneto" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Oblivion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Pirate Map" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Omega 321" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Blood Of Hatred" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Morphine" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Ward" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Master's Degree" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Deneb" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Casiopea" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Bachelor's Degree" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Pink Ward" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Eden's Frame" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Isaac's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Lucky Rock Bottom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Judas' Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="The Lost's Frame" Weight="0.4" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Duality - Light and Darkness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Rite of Aramesir" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Overwhelming Sinful Spoils" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Curse of Aramatir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Cain's Secret Bag" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="The Holy Blood and the Holy Grail" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Terraspark Boots" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Dunnell, the Noble Arms of Light" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Starlit Papillon" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Fallen Orb" Weight="0.25" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Blood Trail" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="My Moon My Man" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Absolut Conjoined" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Spinup Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Bonfire" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Bunny Hop" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Mirror Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Black Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Red Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="WANTED: Seeker of Sinful Spoil" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Calm Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Swift Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Blue Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Lucky Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Quantum Mind" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Restock Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Sacred Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Forbidden Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Dad's Box" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Akashic Records" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Snake-Eyes Poplar" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Albireo" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Matryoshka" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Samsara" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Reincarnation" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Staff of Ainz Ooal Gown" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="KAAEN - Auto Reloader" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="SEERI the Combat Helper" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="TAANA - Defense Helper" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Abortion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Dracoback, the Rideable Dragon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="???'s Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Eve's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Cain's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Hot Potato" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Entoma Vasilissa Zeta" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Strawberry Milk" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Qubit Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Steven's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Apollyon's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Unholy Mantle" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Schrodinger's Cat" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Bonus Potential Cube" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Cracked Bottom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Birth Certificate" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Tainted Lost's Frame" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="False Certificate" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Puzzle Dice" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Graduation Certificate" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Bandage Girl" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Giga Boom" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Power Rock Bottom" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Rapid Rock Bottom" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Book of Sun" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Book of Moon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Book of Eclipse" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Book of Lunar Eclipse" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Anorexia Nervosa" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Urinary Incontinence" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Glitched D6" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Flamme's Grimoire" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Pillars of Creation" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="IBN 5100" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Expired Milk" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Lucky Coin Bundle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Stairway to Hell" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Throw Bomb" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Love Letter" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		
+		<Item Name="Alcohol Bottle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Plunger" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Decisive Strike" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Casey" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="24K Copter" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Amplifying Mind" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="SnowGrave" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Angry Onion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Water Balloon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Retrograde Arcana" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Keeper's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 	<Pool Name="greedShop">
 		<Item Name="Pure White Heart" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1287,7 +1292,6 @@
 
 		<Item Name="Duality - Light and Darkness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Overwhelming Sinful Spoils" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1348,7 +1352,6 @@
 
 		<Item Name="Duality - Light and Darkness" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Rite of Aramesir" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll" Weight="0.1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Overwhelming Sinful Spoils" Weight="0.75" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Curse of Aramatir" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1384,7 +1387,6 @@
 		<Item Name="Forbidden Dice" Weight="0.5" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Dad's Box" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Akashic Records" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="Amazing Chaos Scroll of Goodness" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Snake-Eyes Poplar" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Albireo" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1395,7 +1397,7 @@
 
 		<Item Name="KAAEN - Auto Reloader" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="SEERI the Combat Helper" Weight="0.7" DecreaseBy="1" RemoveOn="0.1"/>
-		<Item Name="TAANA - Defense Helper" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="TAANA - Defense Helper" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Abortion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 
 		<Item Name="Dracoback, the Rideable Dragon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
@@ -1448,6 +1450,26 @@
 		<Item Name="Expired Milk" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Lucky Coin Bundle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Stairway to Hell" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Throw Bomb" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Love Letter" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		
+		<Item Name="Alcohol Bottle" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Plunger" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Decisive Strike" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Casey" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="24K Copter" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Amplifying Mind" Weight="0.3" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="SnowGrave" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Angry Onion" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Water Balloon" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Retrograde Arcana" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+
+		<Item Name="Keeper's Frame" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Amazing Chaos Scroll" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 	<Pool Name="boss">
 
