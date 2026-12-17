@@ -1502,5 +1502,8 @@
 		<Item Name="Book of Eclipse" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Book of Lunar Eclipse" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
 		<Item Name="Flamme's Grimoire" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Almagest" Weight="0.2" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Book of Life" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
+		<Item Name="Book of Despair" Weight="1" DecreaseBy="1" RemoveOn="0.1"/>
 	</Pool>
 </ItemPools>
