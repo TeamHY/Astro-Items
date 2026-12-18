@@ -34,12 +34,14 @@ Astro:AddCallback(
                 Astro.Collectible.TAANA_DEFENSE_HELPER,
                 "TAANA - 방어 도우미",
                 "행운을 지켜 주는 기계 인형",
-                "{{Trinket145}} 패널티 피격으로 인해 Perfection이 떨어질 때 스테이지 당 한번 사라지기 전에 주울 수 있습니다."
+                "{{HolyMantle}} 피격 시 피해를 1회 무시하는 방어막을 제공합니다." ..
+                "#{{Trinket145}} 패널티 피격으로 인해 Perfection이 떨어질 때 스테이지 당 한번 사라지기 전에 주울 수 있습니다."
             )
             Astro.EID:AddCollectible(
                 Astro.Collectible.TAANA_DEFENSE_HELPER,
                 "TAANA - Defense Helper", "",
-                "{{Trinket145}} When Perfection drops on due to taking damage, it can be picked up once per stage before disappearing",
+                "{{HolyMantle}} A one-use Holy Mantle shield (prevents damage once)" ..
+                "#{{Trinket145}} When Perfection drops on due to taking damage, it can be picked up once per stage before disappearing",
                 nil, "en_us"
             )
 
@@ -117,6 +119,19 @@ Astro:AddCallback(
             Count = 0
         }
     end
+)
+
+Astro:AddCallback(
+    Astro.Callbacks.POST_PLAYER_COLLECTIBLE_ADDED,
+    ---@param player EntityPlayer
+    ---@param collectibleType CollectibleType
+    function(_, player, collectibleType)
+        if Astro:IsFirstAdded(Astro.Collectible.TAANA_DEFENSE_HELPER) then
+            player:GetEffects():AddNullEffect(NullItemID.ID_HOLY_CARD)
+            player:GetEffects():AddCollectibleEffect(CollectibleType.COLLECTIBLE_HOLY_MANTLE)
+        end
+    end,
+    Astro.Collectible.TAANA_DEFENSE_HELPER
 )
 
 --- astro/callbacks.lua에 추가 구현이 있습니다.

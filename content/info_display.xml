@@ -562,7 +562,8 @@
 		<info text="Charges gradually with damage dealt, gaining 1 charge every 60 damage"/>
 	</collectible>
 	<collectible id="137">
-		<info text="Familiar that allows picking up Holy Mantle again once per floor when dropped due to hit"/>
+		<info text="Block the next damage Isaac would take"/>
+		<info text="Familiar that allows picking up Perfection again once per floor when dropped due to hit"/>
 	</collectible>
 	<collectible id="138">
 		<info text="Familiar that spawns a Little Steven familiar up to 5 times with low chance every time tears are fired"/>

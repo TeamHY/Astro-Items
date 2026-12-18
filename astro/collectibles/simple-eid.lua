@@ -528,6 +528,7 @@ Descriptions.collectibles = {
         { text = "사용 시 10초간 무적 + 블랙홀 소환" },
     },
     [137] = {
+        { text = "피격 시 피해를 무시하는 일회용 방어막 획득" },
         { text = "피격으로 인해 <color=0xFFC9FF00>올백<color=0xFFFFFFFF>이 떨궈질 때 다시 주울 수 있음" },
         { text = "<arrow>스테이지당 1번 가능" },
     },
