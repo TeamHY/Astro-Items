@@ -8,9 +8,9 @@ Astro:AddCallback(
                 Astro.Collectible.QUBIT_DICE,
                 "양자 주사위",
                 "-3 ~ +3",
-                "사용 시 그 방의 아이템을:" ..
-                "#{{ArrowGrayRight}} {{Collectible723}} 코드 1~3번 앞의 번호의 아이템으로 바꾸거나;" ..
+                "사용 시 그 방의 아이템에 {{ColorOrange}}아래 효과 중 하나를 골라{{CR}} 발동합니다:" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.SPINUP_DICE .. "}} 코드 1~3번 뒤의 번호의 아이템으로 바꿉니다." ..
+                "#{{ArrowGrayRight}} {{Collectible723}} 코드 1~3번 앞의 번호의 아이템으로 바꿉니다." ..
                 "#!!! 일부 아이템은 등장하지 않습니다."
             )
         end
@@ -100,40 +100,30 @@ if EID and EID.Config["SpindownDiceResults"] > 0 then
     -- spinup-dice.lua에 추가 코드 있음
 end
 
-Astro:AddCallback(
-    ModCallbacks.MC_USE_ITEM,
-    ---@param collectibleID CollectibleType
-    ---@param rngObj RNG
-    ---@param playerWhoUsedItem EntityPlayer
-    ---@param useFlags UseFlag
-    ---@param activeSlot ActiveSlot
-    ---@param varData integer
-    function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags, activeSlot, varData)
+Astro.MegaUI:CreateInstance({
+    anm2Path = "gfx/ui/qubit-dice-ui.anm2",
+    choiceCount = 2,
+    itemId = Astro.Collectible.QUBIT_DICE,
+    onChoiceSelected = function(player, choice)
         local stringUp, stringDown = "Spinup", "Spindown"
         if Options.Language == "kr" or REPKOR then
             stringUp, stringDown = "스핀업", "스핀다운"
         end
-        
-        local number = rngObj:RandomInt(3) + 1
-        if rngObj:RandomFloat() < 0.5 then
+
+        local number = player:GetCollectibleRNG(Astro.Collectible.QUBIT_DICE):RandomInt(3) + 1
+
+        if choice == 1 then
             for _ = 1, number do
-                playerWhoUsedItem:UseActiveItem(Astro.Collectible.SPINUP_DICE, false)
+                player:UseActiveItem(Astro.Collectible.SPINUP_DICE, UseFlag.USE_NOANIM)
             end
 
             Game():GetHUD():ShowFortuneText("+" .. number, stringUp)
         else
             for _ = 1, number do
-                playerWhoUsedItem:UseActiveItem(CollectibleType.COLLECTIBLE_SPINDOWN_DICE, false)
+                player:UseActiveItem(CollectibleType.COLLECTIBLE_SPINDOWN_DICE, UseFlag.USE_NOANIM)
             end
 
             Game():GetHUD():ShowFortuneText("-" .. number, stringDown)
         end
-
-        return {
-            Discharge = true,
-            Remove = false,
-            ShowAnim = true
-        }
-    end,
-    Astro.Collectible.QUBIT_DICE
-)
+    end
+})
