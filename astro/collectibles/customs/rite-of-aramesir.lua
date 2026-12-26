@@ -13,7 +13,7 @@ Astro:AddCallback(
                 "당신은 오랜 맹약의 의식에 의해 이 세계에 내려왔습니다",
                 "사용 시:" ..
                 "#{{IND}}↓ {{LuckSmall}}행운 -2" ..
-                "#{{IND}} {{Trinket" .. Astro.Trinket.BLACK_MIRROR .. "}}Black Mirror(패시브 획득 시 한 번 더 획득)를 1개 드랍합니다." ..
+                "#{{IND}} {{Trinket" .. Astro.Trinket.BLACK_MIRROR .. "}}Black Mirror(패시브 획득 시 한 번 더 획득)를 1개 흡수합니다." ..
                 "#스테이지 진입 시 충전량이 모두 채워집니다."
             )
 
@@ -31,7 +31,7 @@ Astro:AddCallback(
                 "Rite of Aramesir", "",
                 "Upon use:" ..
                 "#{{IND}}↓ {{Luck}} -2 Luck" ..
-                "#{{IND}} Spawns 1{{Trinket" .. Astro.Trinket.BLACK_MIRROR .. "}} Black Mirror (Gain passive item twice)" ..
+                "#{{IND}} Smelts 1{{Trinket" .. Astro.Trinket.BLACK_MIRROR .. "}} Black Mirror (Gain passive item twice)" ..
                 "#Fully charges when entering a new floor",
                 nil, "en_us"
             )
@@ -88,7 +88,7 @@ Astro:AddCallback(
     ---@param activeSlot ActiveSlot
     ---@param varData integer
     function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags, activeSlot, varData)
-        Astro:SpawnTrinket(Astro.Trinket.BLACK_MIRROR, playerWhoUsedItem.Position)
+        Astro:SmeltTrinket(playerWhoUsedItem, Astro.Trinket.BLACK_MIRROR)
 
         SFXManager():Play(useSound, useSoundVoulme)
 
