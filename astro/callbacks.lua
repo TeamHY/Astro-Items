@@ -18,6 +18,7 @@ Astro.Callbacks = {
     SPAWNED_BLUE_FLY = "ASTRO_SPAWNED_BLUE_FLY",
     SPAWNED_BLUE_SPIDER = "ASTRO_SPAWNED_BLUE_SPIDER",
     POST_SLOT_INIT = "ASTRO_POST_SLOT_INIT",
+    CONVERT_BROWN_CHEST = "ASTRO_CONVERT_BROWN_CHEST",
 }
 
 local isFirst = true
@@ -189,6 +190,31 @@ Astro:AddCallbackCustom(
     ---@param player EntityPlayer
     function(_, pickup, player)
         Isaac.RunCallbackWithParam(Astro.Callbacks.POST_PICKUP_COLLECT, pickup.Variant, player, pickup)
+    end
+)
+
+Astro:AddCallback(
+    ModCallbacks.MC_POST_PICKUP_SELECTION,
+    ---@param pickup EntityPickup
+    ---@param variant PickupVariant
+    ---@param subType integer
+    function(_, pickup, variant, subType)
+        if variant ~= PickupVariant.PICKUP_CHEST then
+            return
+        end
+
+        local room = Game():GetRoom()
+        local isRestoredPickup = room:GetFrameCount() <= 0 and not room:IsFirstVisit()
+
+        if isRestoredPickup then
+            return
+        end
+
+        local chestVariant = Isaac.RunCallback(Astro.Callbacks.CONVERT_BROWN_CHEST)
+
+        if chestVariant then
+            return { chestVariant, ChestSubType.CHEST_CLOSED }
+        end
     end
 )
 

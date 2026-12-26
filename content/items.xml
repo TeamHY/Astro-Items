@@ -278,4 +278,5 @@
 	<trinket id="15" gfx="Obsidian Hand.png" name="Obsidian Hand" description="Sharp dream" />
 	<trinket id="16" gfx="Stomach Medicine.png" name="Stomach Medicine" description="Imaginary stomachache" />
 	<trinket id="17" gfx="Focus Band.png" name="Focus Band" description="Last Resort" />
+	<trinket id="18" gfx="The Old Hand.png" name="The Old Hand" />
 </items>
