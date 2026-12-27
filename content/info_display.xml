@@ -1072,4 +1072,8 @@
 		<info text="Upon taking fatal damage, small chance to this item prevents death"/>
 		<info text="Chance increases with luck"/>
 	</trinket>
+	<trinket id="18">
+		<info text="Chance to turn brown chests into old chests when they spawn"/>
+		<info text="Chance increases with luck"/>
+	</trinket>
 </trinkets>

@@ -182,7 +182,8 @@ Astro:AddCallbackCustom(
     ---@param collectibleType CollectibleType
     function(_, player, collectibleType)
         if player:HasCollectible(Astro.Collectible.ALBIREO) then
-            player:AddCacheFlags(CacheFlag.CACHE_ALL, true)
+            player:AddCacheFlags(CacheFlag.CACHE_ALL)
+            player:EvaluateItems()
         end
     end,
     Astro.Collectible.CYGNUS

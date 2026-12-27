@@ -29,6 +29,10 @@ Astro.CallbackPriority = {
     POST_PENALTY = 999999999999
 }
 
+Astro.ConvertBrownChestPriority = {
+    THE_OLD_HAND = 0,
+}
+
 Astro.SoundEffect = {
     MAPLE = Isaac.GetSoundIdByName("Maple"),
     CANCER_EX = Isaac.GetSoundIdByName("CancerEX"),
