@@ -16,19 +16,19 @@ local REINCARNATION_SHOTSPEED_MULTIPLIER = 1.1
 local REINCARNATION_LUCK_MULTIPLIER = 1.1
 
 -- 마트료시카 공격력 증가량
-local MATRYOSHKA_DAMAGE = 0.05
+local MATRYOSHKA_DAMAGE = 0.25
 
 -- 마트료시카 연사 증가량
-local MATRYOSHKA_FIRE_DELAY = 0.05
+local MATRYOSHKA_FIRE_DELAY = 0.1
 
 -- 마트료시카 이동 속도 증가량
 local MATRYOSHKA_SPEED = 0.05
 
 -- 마트료시카 행운 증가량
-local MATRYOSHKA_LUCK = 0.05
+local MATRYOSHKA_LUCK = 0.5
 
 -- 미니 상자가 등장할 확률 (0 ~ 1)
-local MATRYOSHKA_CHANCE = 0.4
+local MATRYOSHKA_CHANCE = 0.5
 
 -- 처비의 꼬리 소지 시 미니 상자가 등장할 확률 (0 ~ 1)
 local MATRYOSHKA_WITH_CHUBBYS_TAIL_CHANCE = 0.2
