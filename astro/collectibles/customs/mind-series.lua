@@ -14,6 +14,15 @@ local LUCK_INCREMENT = 0.00957
 
 local PENALTY_TIME = 60 * 30
 
+-- 증폭하는 마음 최초 획득 시 다음 스테이지 시작방에 소환될 마인드 아이템 4개 좌표 (그리드 인덱스)
+-- 35 (5,2) / 39 (9,2) / 95 (5,6) / 99 (9,6)
+local AMPLIFYING_MIND_SPAWN_GRIDS = {
+    { index = 35, item = "CALM_MIND" },
+    { index = 39, item = "BLUE_MIND" },
+    { index = 95, item = "LUCKY_MIND" },
+    { index = 99, item = "SWIFT_MIND" },
+}
+
 ---
 
 Astro.Collectible.AMPLIFYING_MIND = Isaac.GetItemIdByName("Amplifying Mind")
@@ -31,6 +40,7 @@ Astro:AddCallback(
                 "증폭하는 마음",
                 "의지",
                 "{{Quality0}}/{{Quality1}}등급 아이템 등장 시 20% 확률로 아래 아이템 중 하나로 바꿉니다." ..
+                "#!!! 최초 획득 시 다음 스테이지 시작방에 아래 4개의 마인드 아이템을 이지선다로 소환 (게임 중 1회):" ..
                 "#!!! 소지중일 때 아래 아이템들의 효과 두 배:" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.CALM_MIND .. "}} Calm Mind {{ColorGray}}(공격력 증가){{CR}}" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.BLUE_MIND .. "}} Blue Mind {{ColorGray}}(연사 증가){{CR}}" ..
@@ -136,6 +146,95 @@ Astro:AddCallback(
     end
 )
 
+--- 다음 스테이지 시작방 소환용 헬퍼 함수
+local function GetNextOptionsPickupIndex()
+    local maxIndex = 0
+    for _, entity in ipairs(Isaac.GetRoomEntities()) do
+        if entity.Type == EntityType.ENTITY_PICKUP and entity.Variant == PickupVariant.PICKUP_COLLECTIBLE then
+            local pickup = entity:ToPickup()
+            if pickup and pickup.OptionsPickupIndex > maxIndex then
+                maxIndex = pickup.OptionsPickupIndex
+            end
+        end
+    end
+    return maxIndex + 1
+end
+
+local function GetMindSeriesItemId(key)
+    if key == "CALM_MIND" then
+        return Astro.Collectible.CALM_MIND
+    elseif key == "BLUE_MIND" then
+        return Astro.Collectible.BLUE_MIND
+    elseif key == "LUCKY_MIND" then
+        return Astro.Collectible.LUCKY_MIND
+    elseif key == "SWIFT_MIND" then
+        return Astro.Collectible.SWIFT_MIND
+    end
+    return nil
+end
+
+local function TrySpawnAmplifyingMindChoice()
+    local game = Game()
+    local level = game:GetLevel()
+    local room = game:GetRoom()
+
+    -- 시작방(인덱스 84)이 아니면 실행하지 않음
+    if level:GetCurrentRoomIndex() ~= 84 then
+        return
+    end
+
+    local currentStage = level:GetStage()
+    local currentStageType = level:GetStageType()
+
+    for i = 0, game:GetNumPlayers() - 1 do
+        local player = Isaac.GetPlayer(i)
+        local data = Astro:GetPersistentPlayerData(player)
+
+        if data and data["mindSeries"] then
+            local spawnState = data["mindSeries"].amplifyingMindSpawnState
+
+            -- 이미 소환되었거나 대기 상태가 아니면 패스
+            if spawnState and spawnState.pending and not spawnState.spawned then
+                -- 획득했던 같은 스테이지가 아닌, 다음 스테이지(또는 다른 스테이지)로 넘어온 경우에만 소환
+                if spawnState.acquiredStage ~= currentStage or spawnState.acquiredStageType ~= currentStageType then
+                    local optionsIndex = GetNextOptionsPickupIndex()
+
+                    for _, entry in ipairs(AMPLIFYING_MIND_SPAWN_GRIDS) do
+                        local itemId = GetMindSeriesItemId(entry.item)
+                        if itemId then
+                            local pos = room:GetGridPosition(entry.index)
+                            local pickup = Isaac.Spawn(
+                                EntityType.ENTITY_PICKUP,
+                                PickupVariant.PICKUP_COLLECTIBLE,
+                                itemId,
+                                pos,
+                                Vector.Zero,
+                                nil
+                            ):ToPickup()
+
+                            if pickup then
+                                pickup.OptionsPickupIndex = optionsIndex
+                            end
+                        end
+                    end
+
+                    -- 게임 중 1회만 발동되도록 상태 확정 (이어하기 시에도 유지)
+                    spawnState.pending = false
+                    spawnState.spawned = true
+                    break
+                end
+            end
+        end
+    end
+end
+
+Astro:AddCallback(
+    ModCallbacks.MC_POST_NEW_LEVEL,
+    function()
+        TrySpawnAmplifyingMindChoice()
+    end
+)
+
 Astro:AddCallback(
     ModCallbacks.MC_USE_ITEM,
     ---@param collectibleID CollectibleType
@@ -186,7 +285,7 @@ Astro:AddCallback(
                         Game():SpawnParticles(pickup.Position + Vector(0, -11), EffectVariant.HALO, 1, 0, Color(1, -1, -1, 1), nil, 9)
                     elseif item == Astro.Collectible.BLUE_MIND then
                         Game():SpawnParticles(pickup.Position + Vector(0, -11), EffectVariant.HALO, 1, 0, nil, nil, 9)
-                    elseif item ==Astro.Collectible.LUCKY_MIND then
+                    elseif item == Astro.Collectible.LUCKY_MIND then
                         Game():SpawnParticles(pickup.Position + Vector(0, -11), EffectVariant.HALO, 1, 0, Color(1, 1, 0.75, 0.75, 0.5, 0.5), nil, 9)
                     end
                     
@@ -235,11 +334,33 @@ Astro:AddCallback(
                     speed = 0,
                     tears = 0,
                     luck = 0,
-                    penaltyTime = 0
+                    penaltyTime = 0,
+                    amplifyingMindSpawnState = {
+                        pending = false,
+                        spawned = false,
+                        acquiredStage = -1,
+                        acquiredStageType = -1
+                    }
+                }
+            elseif not data["mindSeries"].amplifyingMindSpawnState then
+                data["mindSeries"].amplifyingMindSpawnState = {
+                    pending = false,
+                    spawned = false,
+                    acquiredStage = -1,
+                    acquiredStageType = -1
                 }
             end
+
+            -- 증폭하는 마음 최초 획득 감지 (아직 대기 전 & 소환 전일 때만)
+            local spawnState = data["mindSeries"].amplifyingMindSpawnState
+            if not spawnState.pending and not spawnState.spawned and player:HasCollectible(Astro.Collectible.AMPLIFYING_MIND) then
+                local level = Game():GetLevel()
+                spawnState.pending = true
+                spawnState.acquiredStage = level:GetStage()
+                spawnState.acquiredStageType = level:GetStageType()
+            end
     
-            if Game():GetLevel():GetCurrentRoomIndex() ~= 84 and Game():GetFrameCount() % DELAY_FRAME == 0 and data["mindSeries"].penaltyTime < Game():GetFrameCount()then
+            if Game():GetLevel():GetCurrentRoomIndex() ~= 84 and Game():GetFrameCount() % DELAY_FRAME == 0 and data["mindSeries"].penaltyTime < Game():GetFrameCount() then
                 local isRequiredEvaluation = false
 
                 local amplifyingMindMultiplier = player:HasCollectible(Astro.Collectible.AMPLIFYING_MIND) and 2 or 1
@@ -287,8 +408,8 @@ Astro:AddCallback(
     function(_, player, cacheFlag)
         local data = Astro:GetPersistentPlayerData(player)
 
-		if data and data["mindSeries"] then
-			if cacheFlag == CacheFlag.CACHE_DAMAGE then
+        if data and data["mindSeries"] then
+            if cacheFlag == CacheFlag.CACHE_DAMAGE then
                 player.Damage = player.Damage + data["mindSeries"].damage
             elseif cacheFlag == CacheFlag.CACHE_SPEED then
                 player.MoveSpeed = player.MoveSpeed + data["mindSeries"].speed
@@ -297,7 +418,7 @@ Astro:AddCallback(
             elseif cacheFlag == CacheFlag.CACHE_LUCK then
                 player.Luck = player.Luck + data["mindSeries"].luck
             end
-		end
+        end
     end
 )
 
