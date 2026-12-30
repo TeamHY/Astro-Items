@@ -8,13 +8,15 @@ Astro:AddCallback(
                 Astro.Collectible.FORBIDDEN_DICE,
                 "금지된 주사위",
                 "싫은 건 굴릴래!",
-                "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다."
+                "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다." ..
+                "#!!! {{Collectible642}}매직 스킨의 페널티는 무시할 수 없습니다."
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.FORBIDDEN_DICE,
                 "Forbidden Dice", "",
-                "{{Trinket88}} Rerolls pedestal items in the room into passive items",
+                "{{Trinket88}} Rerolls pedestal items in the room into passive items" ..
+                "#!!! Does not bypass the {{Collectible642}} Magic Skin penalty",
                 nil, "en_us"
             )
         end
