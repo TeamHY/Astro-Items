@@ -35,7 +35,7 @@
 	<passive gfx="Blood Of Hatred.png" quality="2" devilprice="1" shopprice="5" tags="devil" blackhearts="2" name="Blood Of Hatred" description="Revenge distilled in every drop of blood" id="34" />
 	<passive gfx="Divine Light.png" quality="5" hidden="true" devilprice="2" name="Divine Light" description="Light the way" id="35" shopprice="15" />
 	<passive gfx="Omega 321.png" quality="2" devilprice="1" name="Omega 321" description="The Moonwatch" id="36" shopprice="15" />
-	<passive cache="damage" gfx="Reincarnation.png" quality="3" devilprice="1" shopprice="20" tags="noeden" customtags="reviveeffect" persistent="true" name="Reincarnation" description="Returning Life" id="37" />
+	<passive cache="damage" gfx="Reincarnation.png" quality="3" devilprice="1" shopprice="10" tags="noeden" customtags="reviveeffect" persistent="true" name="Reincarnation" description="Returning Life" id="37" />
 	<passive gfx="Acute Sinusitis.png" quality="4" devilprice="2" name="Acute Sinusitis" hidden="true" description="Tasty boogers" id="38" shopprice="15" />
 	<active gfx="Laniakea Supercluster.png" quality="4" devilprice="2" initcharge="0" maxcharges="6" name="Laniakea Supercluster" description="Immense heaven" id="39" shopprice="15" />
 	<passive gfx="Cleaner.png" quality="2" devilprice="1" tags="noeden" name="Cleaner" description="Clean up" id="40" shopprice="15" />
@@ -77,7 +77,7 @@
 	<passive cache="all" gfx="Amazing Chaos Scroll.png" quality="2" devilprice="1" shopprice="13" name="Amazing Chaos Scroll" tags="summonable tearsup" description="Ssalmuk" id="76" />
 	<passive gfx="Magic Conch Shell.png" quality="4" hidden="true" devilprice="2" shopprice="30" name="Magic Conch Shell" description="No." id="77" />
 	<passive gfx="Super Nova.png" quality="4" devilprice="2" shopprice="25" name="Super Nova" description="Vast explosion of stars" id="78" />
-	<active cache="luck" gfx="Rite of Aramesir.png" chargetype="special" quality="5" devilprice="2" maxcharges="50" shopprice="29" name="Rite of Aramesir" description="You were summoned by an ancient covenant" id="79" />
+	<active cache="luck" gfx="Rite of Aramesir.png" chargetype="special" quality="5" devilprice="2" maxcharges="50" shopprice="20" name="Rite of Aramesir" description="You were summoned by an ancient covenant" id="79" />
 	<active gfx="Overwhelming Sinful Spoils.png" quality="2" devilprice="1" shopprice="10" maxcharges="240" chargetype="timed" name="Overwhelming Sinful Spoils" description="When excel is normal summoned" id="80" />
 	<passive cache="firedelay" gfx="Godtech.png" quality="5" tags="summonable tech" name="Godtech" description="Cutting-edge divine punishment" id="81" shopprice="15" />
 	<passive gfx="Very EZ Mode.png" quality="0" devilprice="2" shopprice="40" hidden="true" tags="uniquefamiliar offensive lazarusshared noeden nocantrip quest" soulhearts="2" name="Very EZ Mode" description="You are playing it wrong. Give me the controller" id="82" />
@@ -91,7 +91,7 @@
 	<passive gfx="Sinful Spoils Struggle.png" quality="2" devilprice="1" shopprice="13" name="Sinful Spoils Struggle" description="Awakened" id="90" />
 	<passive gfx="Blood Trail.png" quality="3" devilprice="1" shopprice="20" name="Blood Trail" description="Well played" id="91" />
 	<active gfx="Sandevistan.png" quality="1" devilprice="2" maxcharges="300" chargetype="timed" shopprice="15" name="Sandevistan" description="Neural acceleration" id="92" />
-	<passive gfx="My Moon My Man.png" quality="2" devilprice="2" shopprice="15" name="My Moon My Man" description="I really want to stay at your house" id="93" />
+	<passive gfx="My Moon My Man.png" quality="2" devilprice="2" shopprice="10" name="My Moon My Man" description="I really want to stay at your house" id="93" />
 	<passive gfx="3 Body Problem.png" quality="2" devilprice="2" shopprice="20" name="3 Body Problem" description="Unpredictable" id="94" />
 	<passive tags="baby" gfx="Absolut Conjoined.png" quality="2" devilprice="1" shopprice="15" name="Absolut Conjoined" description="Siamese twins" id="95" />
 	<active gfx="Spinup Dice.png" quality="4" devilprice="2" maxcharges="12" shopprice="30" name="Spinup Dice" description="+1" id="96" />
@@ -123,12 +123,12 @@
 	<active gfx="Forbidden Dice.png" quality="4" devilprice="1" maxcharges="8" shopprice="18" name="Forbidden Dice" description="No way!" id="122" />
 	<active gfx="Dad's Box.png" quality="2" devilprice="1" maxcharges="6" shopprice="5" name="Dad's Box" description="What's inside..." id="123" />
 	<passive cache="damage firedelay speed luck" gfx="Matryoshka.png" quality="2" devilprice="1" shopprice="5" name="Matryoshka" description="Infinite Birth" id="124" />
-	<passive cache="damage firedelay speed luck" gfx="Samsara.png" quality="3" devilprice="1" shopprice="15" name="Samsara" description="Returning Life" id="125" />
+	<passive cache="damage firedelay speed luck" gfx="Samsara.png" quality="3" devilprice="1" shopprice="20" name="Samsara" description="Returning Life" id="125" />
 	<passive cache="firedelay" gfx="Blue Stew.png" hidden="true" quality="2" devilprice="2" shopprice="15" name="Blue Stew" description="Temporary tears up" id="126" />
 	<passive cache="luck" gfx="Green Stew.png" hidden="true" quality="2" devilprice="2" shopprice="15" name="Green Stew" description="Temporary luck up" id="127" />
 	<passive cache="speed" gfx="Brown Stew.png" hidden="true" quality="2" devilprice="2" shopprice="15" name="Brown Stew" description="Temporary speed up" id="128" />
 	<passive cache="all" gfx="Dracoback, the Rideable Dragon.png" quality="2" devilprice="1" shopprice="12" name="Dracoback, the Rideable Dragon" description="Bad hand" id="129" />
-	<passive cache="all" gfx="Amazing Chaos Scroll of Goodness.png" quality="5" devilprice="2" shopprice="30" hidden="true" name="Amazing Chaos Scroll of Goodness" tags="summonable tearsup" description="Normalization" id="130" />
+	<passive cache="all" gfx="Amazing Chaos Scroll of Goodness.png" quality="5" devilprice="2" shopprice="25" hidden="true" name="Amazing Chaos Scroll of Goodness" tags="summonable tearsup" description="Normalization" id="130" />
 	<active cache="all" gfx="Albireo.png" quality="3" devilprice="1" maxcharges="6" shopprice="3" name="Albireo" description="Hitotsu ni narenai rensei" id="131" />
 	<passive cache="firedelay" gfx="Copernicus.png" quality="4" devilprice="2" shopprice="40" name="Copernicus" tags="summonable" description="Heliocentrism" id="132" />
 	<passive cache="damage luck firedelay speed" gfx="RGB.png" quality="2" devilprice="2" shopprice="25" name="RGB" description="Could you turn off the lights?" id="133" />
@@ -242,7 +242,7 @@
 	<passive cache="damage speed" gfx="777.png" quality="3" devilprice="1" shopprice="15" hidden="true" name="777" description="Divinity" id="241" />
 	<passive cache="damage firedelay" gfx="Liberation.png" quality="3" devilprice="1" shopprice="15" hidden="true" name="Liberation" description="Free at last" id="242" />
 	<passive gfx="Giant Marble.png" quality="3" devilprice="1" shopprice="15" name="Giant Marble" description="Too many" id="243" />
-	<passive gfx="Water Balloon.png" quality="3" devilprice="1" shopprice="15" bombs="5" name="Water Balloon" description="Bubble and bubble" id="244" />
+	<passive gfx="Water Balloon.png" quality="3" devilprice="1" shopprice="5" bombs="5" name="Water Balloon" description="Bubble and bubble" id="244" />
 	<active cache="speed firedelay damage range luck" gfx="Astrophage.png" quality="3" devilprice="2" shopprice="15" maxcharges="6" name="Astrophage" description="A microbe that eats stars" id="245" />
 	<familiar gfx="Rocky.png" quality="3" devilprice="1" shopprice="15" name="Rocky" description="Eridian" id="246" />
 	<passive gfx="Xenonite.png" quality="2" devilprice="1" shopprice="15" name="Xenonite" description="Super material of the Eridians" id="247" />
