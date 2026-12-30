@@ -67,11 +67,10 @@ local function GetBaseScale()
     return 0.75
 end
 
----@param message { text: string, time: integer, color: number[] }
+---@param message { text: string, time: integer, color: number[], width: number? }
 ---@param yOffset number
-local function RenderMessage(message, yOffset)
-    local duration = Game():GetFrameCount() - message.time
-    local baseScale = GetBaseScale()
+local function RenderMessage(message, yOffset, frame, baseScale, centerX, bottomY, shake)
+    local duration = frame - message.time
     local alpha = 1
     local yFade = 0
 
@@ -86,13 +85,14 @@ local function RenderMessage(message, yOffset)
         alpha = (DURATION - duration) / FADE_OUT
     end
 
-    local stringWidth = font:GetStringWidthUTF8(message.text) * baseScale
+    message.width = message.width or font:GetStringWidthUTF8(message.text)
+    local stringWidth = message.width * baseScale
     local stringHeight = font:GetBaselineHeight() * baseScale
 
     local pos = Vector(
-        Isaac.GetScreenWidth() / 2 - stringWidth / 2,
-        Isaac.GetScreenHeight() - Y_FROM_BOTTOM + (yOffset + yFade) * baseScale
-    ) + Game().ScreenShakeOffset
+        centerX - stringWidth / 2,
+        bottomY + (yOffset + yFade) * baseScale
+    ) + shake
 
     DrawRect(
         pos.X - 3 * baseScale,
@@ -125,8 +125,14 @@ Astro:AddCallback(
             end
         end
 
+        if #messages == 0 then return end
+
+        local baseScale = GetBaseScale()
+        local centerX = Isaac.GetScreenWidth() / 2
+        local bottomY = Isaac.GetScreenHeight() - Y_FROM_BOTTOM
+        local shake = Game().ScreenShakeOffset
         for i, message in ipairs(messages) do
-            RenderMessage(message, (i - #messages) * LINE_HEIGHT)
+            RenderMessage(message, (i - #messages) * LINE_HEIGHT, frame, baseScale, centerX, bottomY, shake)
         end
     end
 )
