@@ -37,9 +37,26 @@ Astro:AddCallback(
     end
 )
 
+local function IsBethlehemBanned()
+    return Astro.IsFight and Astro:IsLatterStage()
+end
+
+local function RemoveBannedCollectible(player, itemID)
+    for _ = 1, player:GetCollectibleNum(itemID, true) do
+        player:RemoveCollectible(itemID)
+    end
+
+    local effects = player:GetEffects()
+    if effects:HasCollectibleEffect(itemID) then
+        effects:RemoveCollectibleEffect(itemID, -1)
+    end
+end
+
 Astro:AddCallback(
     ModCallbacks.MC_POST_NEW_ROOM,
     function(_)
+        if IsBethlehemBanned() then return end
+
         local room = Game():GetRoom()
 
         if room:IsClear() then
@@ -85,6 +102,14 @@ Astro:AddCallback(
     ModCallbacks.MC_POST_PEFFECT_UPDATE,
     ---@param player EntityPlayer
     function(_, player)
+        if IsBethlehemBanned() then
+            hiddenItemManager:RemoveStack(player, CollectibleType.COLLECTIBLE_STAR_OF_BETHLEHEM, "ASTRO_ASTRO_STAR_OF_BETHLEHEM")
+            hiddenItemManager:RemoveStack(player, CollectibleType.COLLECTIBLE_INFAMY, "ASTRO_ASTRO_STAR_OF_BETHLEHEM")
+            RemoveBannedCollectible(player, Astro.Collectible.ASTRO_STAR_OF_BETHLEHEM)
+            RemoveBannedCollectible(player, CollectibleType.COLLECTIBLE_STAR_OF_BETHLEHEM)
+            return
+        end
+
         hiddenItemManager:CheckStack(player, CollectibleType.COLLECTIBLE_INFAMY, player:GetCollectibleNum(Astro.Collectible.ASTRO_STAR_OF_BETHLEHEM) > 1 and 1 or 0, "ASTRO_ASTRO_STAR_OF_BETHLEHEM")
     end
 )
@@ -93,6 +118,8 @@ Astro:AddCallback(
     ModCallbacks.MC_FAMILIAR_INIT,
     ---@param familiar EntityFamiliar
     function(_, familiar)
+        if IsBethlehemBanned() then return end
+
         if Astro:HasCollectible(Astro.Collectible.ASTRO_STAR_OF_BETHLEHEM) then
             local sprite = familiar:GetSprite()
             sprite:ReplaceSpritesheet(0, "gfx/familiar/astro_star_of_bethlehem.png")
@@ -106,7 +133,12 @@ Astro:AddCallback(
     ModCallbacks.MC_FAMILIAR_UPDATE,
     ---@param familiar EntityFamiliar
     function(_, familiar)
-        if Astro.IsFight then return end
+        if Astro.IsFight then
+            if familiar.Variant == FamiliarVariant.STAR_OF_BETHLEHEM and Astro:IsLatterStage() then
+                familiar:Remove()
+            end
+            return
+        end
 
         for i = 1, Game():GetNumPlayers() do
             local player = Isaac.GetPlayer(i - 1)
@@ -140,6 +172,8 @@ Astro:AddCallback(
     ModCallbacks.MC_POST_EFFECT_INIT,
     ---@param effect EntityEffect
     function(_, effect)
+        if IsBethlehemBanned() then return end
+
         if Astro:HasCollectible(Astro.Collectible.ASTRO_STAR_OF_BETHLEHEM) then
             local sprite = effect:GetSprite()
             sprite.Color = Color(1, 1, 1, 1, 227 / 255, 142 / 255, 230 / 255)
