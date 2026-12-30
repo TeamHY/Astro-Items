@@ -476,7 +476,7 @@ Descriptions.collectibles = {
     [124] = {
         { text = "상자를 열 때마다:" },
         { text = "<indent>랜덤 능력치 <color=0xFF3BF745>+0.05" },
-        { text = "<indent>40% 확률로 상자 1개 소환" },
+        { text = "<indent>50% 확률로 상자 1개 소환" },
     },
     [125] = {
         { text = "적 처치 시 방마다 한 번 3초간 주변의 투사체를 붙잡은 후 반사" },

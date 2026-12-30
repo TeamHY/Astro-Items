@@ -1,14 +1,25 @@
 Astro.Collectible.FORBIDDEN_DICE = Isaac.GetItemIdByName("Forbidden Dice")
 
-if EID then
-    Astro.EID:AddCollectible(
-        Astro.Collectible.FORBIDDEN_DICE,
-        "금지된 주사위",
-        "싫은 건 굴릴래!",
-        "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다." ..
-        "#!!! {{Collectible642}} 매직 스킨의 페널티는 무시할 수 없습니다."
-    )
-end
+Astro:AddCallback(
+    Astro.Callbacks.MOD_INIT,
+    function()
+        if EID then
+            Astro.EID:AddCollectible(
+                Astro.Collectible.FORBIDDEN_DICE,
+                "금지된 주사위",
+                "싫은 건 굴릴래!",
+                "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다."
+            )
+
+            Astro.EID:AddCollectible(
+                Astro.Collectible.FORBIDDEN_DICE,
+                "Forbidden Dice", "",
+                "{{Trinket88}} Rerolls pedestal items in the room into passive items",
+                nil, "en_us"
+            )
+        end
+    end
+)
 
 Astro:AddCallback(
     ModCallbacks.MC_USE_ITEM,
