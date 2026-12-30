@@ -15,6 +15,9 @@
     <sound name="Maple">
         <sample weight="1" path="feedback/maple.wav" />
     </sound>
+    <sound name="VirgoEXCountdown">
+        <sample weight="1" path="feedback/ComBeep1.wav" />
+    </sound>
     <sound name="CancerEX">
         <sample weight="1" path="feedback/pisces-ex.wav" />
     </sound>

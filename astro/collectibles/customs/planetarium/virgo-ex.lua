@@ -131,6 +131,7 @@ Astro:AddCallback(
             if data._ASTRO_VirgoEX.CooldownTime <= frameCount then
                 local timer = data._ASTRO_VirgoEX
                 timer.CooldownTime = frameCount + INVINCIBLE_COOLDOWN
+                timer.LastBeep = nil
                 lastCooldownFrame = timer.CooldownTime
                 local hitTime = math.floor(Game().TimeCounter / 30)
                 timer.Notice = string.format("%02d분%02d초 처녀자리 활성화", math.floor(hitTime / 60), hitTime % 60)
@@ -153,13 +154,19 @@ local function RenderVirgoTimer(player, frame)
     local remaining = timer.CooldownTime - frame
     if remaining <= 0 then return end
 
-    local text
+    local text, seconds
     if remaining > INVINCIBLE_COOLDOWN - NOTICE_FRAMES then
         text = timer.Notice
     elseif remaining <= #COUNTDOWN * 30 then
-        text = COUNTDOWN[math.ceil(remaining / 30)]
+        seconds = math.ceil(remaining / 30)
+        text = COUNTDOWN[seconds]
     end
     if not text or not player:HasCollectible(Astro.Collectible.VIRGO_EX) then return end
+
+    if seconds and timer.LastBeep ~= seconds then
+        timer.LastBeep = seconds
+        SFXManager():Play(Astro.SoundEffect.VIRGO_EX_COUNTDOWN)
+    end
 
     -- 머리 위 기본 안내와 큐브 옵션의 마지막 줄 위에 표시합니다.
     local rows = 1

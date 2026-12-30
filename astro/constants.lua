@@ -36,6 +36,7 @@ Astro.ConvertBrownChestPriority = {
 Astro.SoundEffect = {
     MAPLE = Isaac.GetSoundIdByName("Maple"),
     CANCER_EX = Isaac.GetSoundIdByName("CancerEX"),
+    VIRGO_EX_COUNTDOWN = Isaac.GetSoundIdByName("VirgoEXCountdown"),
     STAFF_OF_AINZ_OOAL_GOWN = Isaac.GetSoundIdByName("StaffOfAinzOoalGown"),
     MAYUSHIIS_POCKET_WATCH_APPEAR = Isaac.GetSoundIdByName("MayushiisPocketWatchAppear"),
     SCALES_OF_OBEDIENCE_APPEAR = Isaac.GetSoundIdByName("ScalesOfObedienceAppear"),
