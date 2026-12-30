@@ -2,7 +2,7 @@ Astro.Collectible.VIRGO_EX = Isaac.GetItemIdByName("Virgo EX")
 
 ---
 
-local INVINCIBLE_COOLDOWN = 10 * 30
+local INVINCIBLE_COOLDOWN = 120 * 30
 local DAMAGE_UP_INCREMENT = 0.6
 
 ---
