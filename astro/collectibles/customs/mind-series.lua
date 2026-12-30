@@ -36,62 +36,113 @@ Astro:AddCallback(
     Astro.Callbacks.MOD_INIT,
     function()
         if EID then
-            Astro.EID:AddCollectible(Astro.Collectible.AMPLIFYING_MIND,
+            Astro.EID:AddCollectible(
+                Astro.Collectible.AMPLIFYING_MIND,
                 "증폭하는 마음",
                 "의지",
-                "{{Quality0}}/{{Quality1}}등급 아이템 등장 시 20% 확률로 아래 아이템 중 하나로 바꿉니다." ..
-                "#!!! 최초 획득 시 다음 스테이지 시작방에 아래 4개의 마인드 아이템을 이지선다로 소환 (게임 중 1회):" ..
+                "{{Quality0}}/{{Quality1}}등급 아이템 등장 시 " .. string.format("%.f", AMPLIFYING_MIND_CHANGE_CHANCE) .. "% 확률로 아래 아이템 중 하나로 바꿉니다." ..
                 "#!!! 소지중일 때 아래 아이템들의 효과 두 배:" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.CALM_MIND .. "}} Calm Mind {{ColorGray}}(공격력 증가){{CR}}" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.BLUE_MIND .. "}} Blue Mind {{ColorGray}}(연사 증가){{CR}}" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}} Swift Mind {{ColorGray}}(이동속도 증가){{CR}}" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.LUCKY_MIND .. "}} Lucky Mind {{ColorGray}}(행운 증가){{CR}}" ..
-                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.QUANTUM_MIND .. "}} Quantum Mind"
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.QUANTUM_MIND .. "}} Quantum Mind" ..
+                "#획득 이후 다음 스테이지 진입 시 위 아이템 4개를 소환하며;" ..
+                "#{{ArrowGrayRight}} 하나를 획득하면 나머지는 사라집니다."
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.AMPLIFYING_MIND,
+                "Amplifying Mind", "",
+                string.format("%.f", AMPLIFYING_MIND_CHANGE_CHANCE) .. "% chance to reroll {{Quality0}}/{{Quality1}} items into one of below" ..
+                "#!!! Doubles effects of below while held:" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.CALM_MIND .. "}} Calm Mind {{ColorGray}}(Damage up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.BLUE_MIND .. "}} Blue Mind {{ColorGray}}(Fire rate up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}} Swift Mind {{ColorGray}}(Speed up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.LUCKY_MIND .. "}} Lucky Mind {{ColorGray}}(Luck up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.QUANTUM_MIND .. "}} Quantum Mind" ..
+                "#Entering the next floor after picking up this item spawns the 4 items above" ..
+                "#Only one can be taken",
+                nil, "en_us"
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.CALM_MIND,
                 "침착한 정신",
                 "압도적인 힘",
-                "{{Timer}} 1초마다 {{DamageSmall}}공격력 +0.0084" ..
+                "{{Timer}} 1초마다 {{DamageSmall}}공격력 +" .. DAMAGE_INCREMENT ..
                 "#{{ArrowGrayRight}} 시작방에서는 증가하지 않습니다." ..
-                "#{{ArrowGrayRight}} 패널티 피격 시 1분간 증가하지 않습니다.",
+                "#{{ArrowGrayRight}} 패널티 피격 시 " .. string.format("%.f", PENALTY_TIME / 30) .. "분간 증가하지 않습니다.",
                 -- 중첩 시
                 "중첩 가능, 다음 증가량부터 적용"
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.CALM_MIND,
+                "Calm Mind", "",
+                "↑ {{Damage}} +" .. DAMAGE_INCREMENT .. " Damage every second" ..
+                "#Doesn't increase in starting room" ..
+                "#Doesn't increase for " .. string.format("%.f", PENALTY_TIME / 30) .. " minute on penalty hit",
+                -- Stacks
+                "Stackable", "en_us"
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.SWIFT_MIND,
                 "신속한 정신",
                 "토끼처럼 가볍게",
-                "{{Timer}} 1초마다 {{SpeedSmall}}이동속도 +0.001425" ..
+                "{{Timer}} 1초마다 {{SpeedSmall}}이동속도 +" .. SPEED_INCREMENT ..
                 "#{{ArrowGrayRight}} 시작방에서는 증가하지 않습니다." ..
-                "#{{ArrowGrayRight}} 패널티 피격 시 1분간 증가하지 않습니다.",
+                "#{{ArrowGrayRight}} 패널티 피격 시 " .. string.format("%.f", PENALTY_TIME / 30) .. "분간 증가하지 않습니다.",
                 -- 중첩 시
                 "중첩 가능, 다음 증가량부터 적용"
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.SWIFT_MIND,
+                "Swift Mind", "",
+                "↑ {{Speed}} +" .. SPEED_INCREMENT .. " Speed every second" ..
+                "#Doesn't increase in starting room" ..
+                "#Doesn't increase for " .. string.format("%.f", PENALTY_TIME / 30) .. " minute on penalty hit",
+                -- Stacks
+                "Stackable", "en_us"
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.BLUE_MIND,
                 "우울한 정신",
                 "누가 양파를 써나?",
-                "{{Timer}} 1초마다 {{TearsSmall}}연사 +0.002375" ..
+                "{{Timer}} 1초마다 {{TearsSmall}}연사 +" .. TEARS_INCREMENT ..
                 "#{{ArrowGrayRight}} 시작방에서는 증가하지 않습니다." ..
-                "#{{ArrowGrayRight}} 패널티 피격 시 1분간 증가하지 않습니다.",
+                "#{{ArrowGrayRight}} 패널티 피격 시 " .. string.format("%.f", PENALTY_TIME / 30) .. "분간 증가하지 않습니다.",
                 -- 중첩 시
                 "중첩 가능, 다음 증가량부터 적용"
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.BLUE_MIND,
+                "Blue Mind", "",
+                "↑ {{Tears}} +" .. TEARS_INCREMENT .. " Tears every second" ..
+                "#Doesn't increase in starting room" ..
+                "#Doesn't increase for " .. string.format("%.f", PENALTY_TIME / 30) .. " minute on penalty hit",
+                -- Stacks
+                "Stackable", "en_us"
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.LUCKY_MIND,
                 "행운의 정신",
                 "행운을 빌어요",
-                "{{Timer}} 1초마다 {{LuckSmall}}행운 +0.00957" ..
-                "#{{Blank}} (중첩 가능, 다음 증가량부터 적용)" ..
+                "{{Timer}} 1초마다 {{LuckSmall}}행운 +" .. LUCK_INCREMENT ..
                 "#{{ArrowGrayRight}} 시작방에서는 증가하지 않습니다." ..
-                "#{{ArrowGrayRight}} 패널티 피격 시 1분간 증가하지 않습니다.",
+                "#{{ArrowGrayRight}} 패널티 피격 시 " .. string.format("%.f", PENALTY_TIME / 30) .. "분간 증가하지 않습니다.",
                 -- 중첩 시
                 "중첩 가능, 다음 증가량부터 적용"
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.LUCKY_MIND,
+                "Lucky Mind", "",
+                "↑ {{Luck}} +" .. LUCK_INCREMENT .. " Luck every second" ..
+                "#Doesn't increase in starting room" ..
+                "#Doesn't increase for " .. string.format("%.f", PENALTY_TIME / 30) .. " minute on penalty hit",
+                -- Stacks
+                "Stackable", "en_us"
             )
 
             Astro.EID:AddCollectible(
@@ -104,6 +155,17 @@ Astro:AddCallback(
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}} Swift Mind {{ColorGray}}(이동속도 증가){{CR}}" ..
                 "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.LUCKY_MIND .. "}} Lucky Mind {{ColorGray}}(행운 증가){{CR}}" ..
                 "#!!! 동일한 아이템이 여러 개 등장할 수 있으며 {{SpeedSmall}}이동속도가 2.0 이상일 경우 {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}}Swift Mind는 등장하지 않습니다."
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.QUANTUM_MIND,
+                "Quantam Mind", "",
+                "Rerolls items in the room into one of:" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.CALM_MIND .. "}} Calm Mind {{ColorGray}}(Damage up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.BLUE_MIND .. "}} Blue Mind {{ColorGray}}(Fire rate up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}} Swift Mind {{ColorGray}}(Speed up){{CR}}" ..
+                "#{{ArrowGrayRight}} {{Collectible" .. Astro.Collectible.LUCKY_MIND .. "}} Lucky Mind {{ColorGray}}(Luck up){{CR}}" ..
+                "#!!! Multiple same items possible; no {{Collectible" .. Astro.Collectible.SWIFT_MIND .. "}} Swift Mind if {{Speed}} 2.0+",
+                nil, "en_us"
             )
 
             EID:addPlayerCondition(

@@ -246,9 +246,10 @@
 		<info text="Removes 1 held item and spawns the removed item and Succubus upon starting a new floor. Picking up one makes the other disappear"/>
 		<info text="Disappears if holding 4 or more Succubus"/>
 	</collectible>
-	<collectible id="62">
-		<info text="50% chance to replace low-quality pedestal items with essence items"/>
-		<info text="Doubles the effects of essence items"/>
+	<collectible id="`">
+		<info text="20% chance to replace low-quality pedestal items with mind items"/>
+		<info text="Doubles the effects of mind items"/>
+		<info text="Entering the next floor after picking up this item spawns mind items. Picking up one makes the other disappear"/>
 	</collectible>
 	<collectible id="63">
 		<info text="Astro-rules only"/>
