@@ -37,7 +37,7 @@ Astro:AddCallback(
 
                     item = itemPool:GetCollectible(itemPoolType, true, rngObj:GetSeed(), CollectibleType.COLLECTIBLE_BREAKFAST)
 
-                    if item == CollectibleType.COLLECTIBLE_BREAKFAST then
+                    if item == CollectibleType.COLLECTIBLE_BREAKFAST or item == CollectibleType.COLLECTIBLE_MAGIC_SKIN then
                         break
                     end
 
