@@ -5,7 +5,8 @@ if EID then
         Astro.Collectible.FORBIDDEN_DICE,
         "금지된 주사위",
         "싫은 건 굴릴래!",
-        "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다."
+        "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다." ..
+        "#!!! {{Collectible642}} 매직 스킨의 페널티는 무시할 수 없습니다."
     )
 end
 
