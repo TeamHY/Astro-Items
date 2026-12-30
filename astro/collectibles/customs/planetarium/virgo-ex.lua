@@ -2,7 +2,7 @@ Astro.Collectible.VIRGO_EX = Isaac.GetItemIdByName("Virgo EX")
 
 ---
 
-local INVINCIBLE_COOLDOWN = 120 * 30
+local INVINCIBLE_COOLDOWN = 10 * 30
 local DAMAGE_UP_INCREMENT = 0.6
 
 ---
@@ -107,6 +107,13 @@ Astro:AddCallback(
 )
 
 
+local NOTICE_FRAMES = 3 * 30
+local lastCooldownFrame = 0
+local COUNTDOWN = { "초 처녀자리 활성화까지 1", "초 처녀자리 활성화까지 2", "초 처녀자리 활성화까지 3", "초 처녀자리 활성화까지 4", "초 처녀자리 활성화까지 5" }
+local timerColor = KColor(1, 1, 1, 1)
+local timerFont = Font()
+timerFont:Load(Astro.ModPath .. "resources/font/eid_korean_soyanon.fnt")
+
 ------ 기존 초 양자리 ------
 Astro:AddCallback(
     Astro.Callbacks.POST_PLAYER_TAKE_PENALTY,
@@ -122,7 +129,11 @@ Astro:AddCallback(
 
             local frameCount = Game():GetFrameCount()
             if data._ASTRO_VirgoEX.CooldownTime <= frameCount then
-                data._ASTRO_VirgoEX.CooldownTime = frameCount + INVINCIBLE_COOLDOWN
+                local timer = data._ASTRO_VirgoEX
+                timer.CooldownTime = frameCount + INVINCIBLE_COOLDOWN
+                lastCooldownFrame = timer.CooldownTime
+                local hitTime = math.floor(Game().TimeCounter / 30)
+                timer.Notice = string.format("%02d분%02d초 처녀자리 활성화", math.floor(hitTime / 60), hitTime % 60)
 
                 for _ = 1, player:GetCollectibleNum(Astro.Collectible.VIRGO_EX) do
                     player:UseActiveItem(CollectibleType.COLLECTIBLE_BOOK_OF_SHADOWS, false)
@@ -134,6 +145,52 @@ Astro:AddCallback(
     end
 )
 
+
+local function RenderVirgoTimer(player, frame)
+    local timer = player:GetData()._ASTRO_VirgoEX
+    if not timer then return end
+
+    local remaining = timer.CooldownTime - frame
+    if remaining <= 0 then return end
+
+    local text
+    if remaining > INVINCIBLE_COOLDOWN - NOTICE_FRAMES then
+        text = timer.Notice
+    elseif remaining <= #COUNTDOWN * 30 then
+        text = COUNTDOWN[math.ceil(remaining / 30)]
+    end
+    if not text or not player:HasCollectible(Astro.Collectible.VIRGO_EX) then return end
+
+    -- 머리 위 기본 안내와 큐브 옵션의 마지막 줄 위에 표시합니다.
+    local rows = 1
+    if Game():GetRoom():IsClear() then
+        local data = Astro:GetPersistentPlayerData(player)
+        if data and data.mapleCube then
+            rows = math.max(rows, #data.mapleCube)
+        end
+    end
+
+    local position = Astro:ToScreen(player.Position)
+    timerFont:DrawStringUTF8(text, position.X - 100, position.Y - 56 - rows * 10, timerColor, 200, true)
+end
+
+Astro:AddCallback(
+    ModCallbacks.MC_POST_RENDER,
+    function()
+        if lastCooldownFrame == 0 then return end
+
+        local game = Game()
+        local frame = game:GetFrameCount()
+        if frame >= lastCooldownFrame then
+            lastCooldownFrame = 0
+            return
+        end
+
+        for i = 0, game:GetNumPlayers() - 1 do
+            RenderVirgoTimer(Isaac.GetPlayer(i), frame)
+        end
+    end
+)
 
 ------ 위조 박사학위  ------
 local damageUpPillEffects = {
@@ -160,6 +217,7 @@ Astro:AddCallback(
     ModCallbacks.MC_POST_GAME_STARTED,
     ---@param isContinued boolean
     function(_, isContinued)
+        lastCooldownFrame = 0
         if not isContinued then
             Astro.Data.VirgoEXFalsePHD = {
                 Damage = 0,
