@@ -413,7 +413,8 @@ Astro:AddCallback(
             local data = Astro:GetPersistentPlayerData(player)
             local position = Astro:ToScreen(player.Position)
 
-            if data and data["mapleCube"] then
+            if data and data["mapleCube"] and
+                not (QuickStreaming and QuickStreaming.IsBookTimerVisible and QuickStreaming.IsBookTimerVisible(player)) then
                 for index, value in ipairs(data["mapleCube"]) do
                     font:DrawString(
                         OptionDisplayName[value.option] .. string.format(" +%d%%", value.damage),
