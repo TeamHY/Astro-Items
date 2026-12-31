@@ -8,17 +8,37 @@ Astro:AddCallback(
                 Astro.Collectible.FORBIDDEN_DICE,
                 "금지된 주사위",
                 "싫은 건 굴릴래!",
-                "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다." ..
-                "#!!! {{Collectible642}}매직 스킨의 페널티는 무시할 수 없습니다."
+                "{{Trinket88}} 사용 시 그 방의 아이템을 다른 패시브 아이템으로 바꿉니다."
             )
 
             Astro.EID:AddCollectible(
                 Astro.Collectible.FORBIDDEN_DICE,
                 "Forbidden Dice", "",
-                "{{Trinket88}} Rerolls pedestal items in the room into passive items" ..
-                "#!!! Does not bypass the {{Collectible642}} Magic Skin penalty",
+                "{{Trinket88}} Rerolls pedestal items in the room into passive items",
                 nil, "en_us"
             )
+
+            ---@param id CollectibleType
+            local function ForbiddenDiceModifierCondition(descObj)
+                if descObj.ObjType == 5 and descObj.ObjVariant == 100 and descObj.ObjVariant == CollectibleType.COLLECTIBLE_MAGIC_SKIN then
+                    local numPlayers = Game():GetNumPlayers()
+                    for i = 0, numPlayers - 1 do
+                        local player = Isaac.GetPlayer(i)
+                        if player:HasCollectible(Astro.Collectible.FORBIDDEN_DICE) or (EID.absorbedItems[tostring(i)] and EID.absorbedItems[tostring(i)][tostring(Astro.Collectible.FORBIDDEN_DICE)]) then
+                            return true
+                        end
+                    end
+                end
+            end
+
+            local function ForbiddenDiceModifierCallback(descObj)
+                local iconStr = "#{{Collectible" .. Astro.Collectible.FORBIDDEN_DICE .. "}} "
+                local text = EID:getLanguage() == "ko_kr" and "{{ColorError}}리롤 불가능{{CR}}" or "{{ColorError}}Cannot reroll{{CR}}"
+                EID:appendToDescription(descObj, iconStr .. text)
+                return descObj
+            end
+
+            EID:addDescriptionModifier("Forbidden Dice Modifier", ForbiddenDiceModifierCondition, ForbiddenDiceModifierCallback)
         end
     end
 )

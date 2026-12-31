@@ -3,7 +3,14 @@ Astro.Collectible.VIRGO_EX = Isaac.GetItemIdByName("Virgo EX")
 ---
 
 local INVINCIBLE_COOLDOWN = 120 * 30
+
 local DAMAGE_UP_INCREMENT = 0.6
+
+local NOTICE_FRAMES = 3 * 30
+
+local COUNTDOWN_FRAMES = 5 * 30
+
+local COUNTDOWN = { ko_kr = "초 처녀자리 활성화까지 ", en_us = "Virgo EX activation: " }
 
 ---
 
@@ -107,12 +114,23 @@ Astro:AddCallback(
 )
 
 
-local NOTICE_FRAMES = 3 * 30
 local lastCooldownFrame = 0
-local COUNTDOWN = { "초 처녀자리 활성화까지 1", "초 처녀자리 활성화까지 2", "초 처녀자리 활성화까지 3", "초 처녀자리 활성화까지 4", "초 처녀자리 활성화까지 5" }
 local timerColor = KColor(1, 1, 1, 1)
 local timerFont = Font()
-timerFont:Load(Astro.ModPath .. "resources/font/eid_korean_soyanon.fnt")
+
+local function getLanguage()
+    if REPENTANCE_PLUS and Options.Language == "kr" then
+        return "ko_kr"
+    else
+        return "en_us"
+    end
+end
+
+if getLanguage() == "ko_kr" then
+    timerFont:Load("font/teammeatex/teammeatexkr.fnt")
+else
+    timerFont:Load("font/teammeatex/teammeatex12.fnt")
+end
 
 ------ 기존 초 양자리 ------
 Astro:AddCallback(
@@ -134,7 +152,7 @@ Astro:AddCallback(
                 timer.LastBeep = nil
                 lastCooldownFrame = timer.CooldownTime
                 local hitTime = math.floor(Game().TimeCounter / 30)
-                timer.Notice = string.format("%02d분%02d초 처녀자리 활성화", math.floor(hitTime / 60), hitTime % 60)
+                timer.Notice = string.format(getLanguage() == "ko_kr" and "%02d:%02d 활성화" or "%02d:%02d activated", math.floor(hitTime / 60), hitTime % 60)
 
                 for _ = 1, player:GetCollectibleNum(Astro.Collectible.VIRGO_EX) do
                     player:UseActiveItem(CollectibleType.COLLECTIBLE_BOOK_OF_SHADOWS, false)
@@ -157,9 +175,9 @@ local function RenderVirgoTimer(player, frame)
     local text, seconds
     if remaining > INVINCIBLE_COOLDOWN - NOTICE_FRAMES then
         text = timer.Notice
-    elseif remaining <= #COUNTDOWN * 30 then
+    elseif remaining <= COUNTDOWN_FRAMES then
         seconds = math.ceil(remaining / 30)
-        text = COUNTDOWN[seconds]
+        text = COUNTDOWN[getLanguage()] .. tostring(seconds)
     end
     if not text or not player:HasCollectible(Astro.Collectible.VIRGO_EX) then return end
 
@@ -177,8 +195,11 @@ local function RenderVirgoTimer(player, frame)
         end
     end
 
+    local ptscale = Isaac.GetScreenPointScale()
+    local fontScale = ptscale % 3 == 0 and 2/3 or 0.75
+
     local position = Astro:ToScreen(player.Position)
-    timerFont:DrawStringUTF8(text, position.X - 100, position.Y - 56 - rows * 10, timerColor, 200, true)
+    timerFont:DrawStringScaledUTF8(text, position.X - 100, position.Y - 46 - rows * 10, fontScale, fontScale, timerColor, 200, true)
 end
 
 Astro:AddCallback(

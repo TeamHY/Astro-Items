@@ -187,7 +187,7 @@ return {
  -- [918] = "설명 분리됨",
     [919] = "{{Collectible689}} Cycles room items with 4 random items every 0.2 seconds; choose one of 5",
     [920] = "Fires beam dealing x2 damage in attack direction on use",
-    [921] = "Removes all spike rocks on room entry, blooming flowers on them#{{ArrowGrayRight}} Bloomed rocks destroy on clear",
+ -- [921] = "설명 분리됨",
     [922] = "{{Planetarium}} Creates pillar to Planetarium in stage first room#{{ArrowGrayRight}} Costs 30 {{Coin}} coins to enter#!!! Pillar disappears on room exit",
     [923] = "{{TreasureRoom}} Spawns 1 IBN 5100 machine in treasure room#{{Collectible422}} Consumes 10 {{Coin}} coins to rewind time to previous room state on contact",
  -- [924] = "설명 분리됨",
