@@ -527,12 +527,13 @@ end
 ---@return Vector
 function Astro:ToScreen(worldPosition)
     local room = Game():GetRoom()
+    local screenPosition = room:WorldToScreenPosition(worldPosition)
 
     if room:IsMirrorWorld() then
-        return room:WorldToScreenPosition(Vector(room:GetBottomRightPos().X + 60 - worldPosition.X, worldPosition.Y))
+        screenPosition.X = Isaac.GetScreenWidth() - screenPosition.X
     end
-    
-    return room:WorldToScreenPosition(worldPosition)
+
+    return screenPosition
 end
 
 function Astro:IsLatterStage()
