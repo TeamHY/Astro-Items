@@ -84,4 +84,7 @@
     <sound name="OnionCrit">
         <sample weight="1" path="onion_crit.wav" />
     </sound>
+    <sound name="AstroUpgradeSuccess">
+        <sample weight="1" path="feedback/perfection-spawn.wav" />
+    </sound>
 </sounds>

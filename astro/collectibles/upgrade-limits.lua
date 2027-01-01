@@ -76,6 +76,73 @@ local function FormatCount(used, limit)
     return string.format("%d/%d회", used, limit)
 end
 
+local NOTICE_FRAMES = 8 * 30
+local SUCCESS_SOUND = Isaac.GetSoundIdByName("AstroUpgradeSuccess")
+local TITLE = "업그레이드 남은 횟수"
+local font = Font()
+font:Load(Astro.ModPath .. "resources/font/eid_korean_galmoori9.fnt")
+local gold = KColor(1, 0.8, 0.4, 1)
+local shadow = KColor(0, 0, 0, 0.9)
+local notice
+
+local function Remaining(used, limit)
+    if limit < 0 then return "무제한" end
+    return string.format("%d회", math.max(0, limit - used))
+end
+
+local function ShowUpgradeSuccess(stageUsed, totalUsed)
+    local text = string.format("스테이지 %s / 게임 %s",
+        Remaining(stageUsed, MAX_UPGRADES_PER_STAGE), Remaining(totalUsed, MAX_UPGRADES_PER_RUN))
+    notice = {
+        untilFrame = Game():GetFrameCount() + NOTICE_FRAMES,
+        text = text,
+        titleWidth = font:GetStringWidthUTF8(TITLE),
+        width = font:GetStringWidthUTF8(text)
+    }
+    if SUCCESS_SOUND > 0 then SFXManager():Play(SUCCESS_SOUND, 1) end
+end
+
+local function ClearNotice()
+    notice = nil
+end
+
+local function DrawLine(text, width, center, y, scale)
+    local x = math.floor(center - width * scale / 2)
+    font:DrawStringScaledUTF8(text, x + 1, y + 1, scale, scale, shadow, 0, false)
+    font:DrawStringScaledUTF8(text, x, y, scale, scale, gold, 0, false)
+end
+
+Astro:AddCallback(ModCallbacks.MC_POST_RENDER, function()
+    if not notice then return end
+    local game = Game()
+    if game:GetFrameCount() >= notice.untilFrame then
+        ClearNotice()
+        return
+    end
+    if not game:GetHUD():IsVisible() then return end
+
+    -- 공유 횟수는 대표 캐릭터 위에 한 번만 표시하고 큐브와 초처녀자리 자리를 비운다.
+    local player = Isaac.GetPlayer(0)
+    if not player or not player.Visible then return end
+    local rows = 1
+    if game:GetRoom():IsClear() then
+        local data = Astro:GetPersistentPlayerData(player)
+        if data and data.mapleCube then rows = math.max(rows, #data.mapleCube) end
+    end
+    local pos = Astro:ToScreen(player.Position)
+    local scale = Isaac.GetScreenPointScale() % 3 == 0 and 2/3 or 0.75
+    local margin = math.max(notice.titleWidth, notice.width) * scale / 2 + 2
+    local center = math.max(margin, math.min(pos.X, Isaac.GetScreenWidth() - margin))
+    local y = math.floor(pos.Y - 72 - rows * 10)
+    if y < 2 then y = math.floor(pos.Y + 12) end
+    DrawLine(TITLE, notice.titleWidth, center, y, scale)
+    DrawLine(notice.text, notice.width, center, y + 11, scale)
+end)
+
+Astro:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, ClearNotice)
+Astro:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, ClearNotice)
+Astro:AddCallback(Astro.SaveManager.SaveCallbacks.PRE_GLOWING_HOURGLASS_RESET, ClearNotice)
+
 local function Confirm(pickup)
     for i, entry in ipairs(pending) do
         if pickup.SubType == entry.id and not entry.existing[pickup.InitSeed]
@@ -86,6 +153,7 @@ local function Confirm(pickup)
                 counts.total = counts.total + 1
                 counts.stages[entry.stage] = (counts.stages[entry.stage] or 0) + 1
                 counts.rolls[entry.key] = true
+                ShowUpgradeSuccess(counts.stages[entry.stage], counts.total)
                 Astro:ShowNotification(string.format(
                     "아이템 업그레이드 성공! (이번 스테이지 %s, 이번 게임 %s)",
                     FormatCount(counts.stages[entry.stage], MAX_UPGRADES_PER_STAGE),
