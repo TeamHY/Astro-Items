@@ -1,21 +1,42 @@
 Astro.Collectible.CAINS_SECRET_BAG = Isaac.GetItemIdByName("Cain's Secret Bag")
 
-if EID then
-    Astro.EID:AddCollectible(
-        Astro.Collectible.CAINS_SECRET_BAG,
-        "카인의 비밀 주머니",
-        "비밀 한가득",
-        "!!! 일급비밀방에서만 사용 가능" ..
-        "#!!! 사용 시 소지중인 아이템 중 하나를 제거하며;" ..
-        "#{{ArrowGrayRight}} 제거된 아이템과 {{IsaacsRoom}}침대방 아이템 2개를 소환합니다." ..
-        "#{{ArrowGrayRight}} 소환된 아이템 중 하나를 선택하면 나머지는 사라집니다." ..
-        "#스테이지 진입 시 충전량이 모두 채워집니다."
-    )
-end
+Astro:AddCallback(
+    Astro.Callbacks.MOD_INIT,
+    function()
+        if EID then
+            Astro.EID:AddCollectible(
+                Astro.Collectible.CAINS_SECRET_BAG,
+                "카인의 비밀 주머니",
+                "비밀 한가득",
+                "↑ {{LuckSmall}} 소지 중 행운 +1" ..
+                "#모든 방에서 사용 가능합니다." ..
+                "#사용 시 방 안의 아이템을 {{IsaacsRoom}}클로버룸 아이템으로 리롤합니다." ..
+                "#아이템이 없는 방에서도 행운 동전 1개를 소환합니다." ..
+                "#스테이지 진입 시 충전량이 모두 채워집니다."
+            )
+            Astro.EID:AddCollectible(
+                Astro.Collectible.CAINS_SECRET_BAG,
+                "Cain's Secret Bag", "Gives secrets",
+                "↑ {{Luck}} +1 Luck while held" ..
+                "#Usable in any room" ..
+                "#Rerolls all pedestal items into items from the {{IsaacsRoom}} Clover Room pool" ..
+                "#Spawns a Lucky Penny even if there are no items" ..
+                "#Fully recharges on entering a new floor",
+                nil, "en_us"
+            )
+        end
+    end
+)
 
--- local banRooms = {
---     RoomType.ROOM_SECRET,
--- }
+Astro:AddCallback(
+    ModCallbacks.MC_EVALUATE_CACHE,
+    function(_, player, cacheFlag)
+        if cacheFlag == CacheFlag.CACHE_LUCK and player:HasCollectible(Astro.Collectible.CAINS_SECRET_BAG) then
+            player.Luck = player.Luck + 1
+        end
+    end,
+    CacheFlag.CACHE_LUCK
+)
 
 Astro:AddCallback(
     ModCallbacks.MC_POST_NEW_LEVEL,
@@ -40,41 +61,27 @@ Astro:AddCallback(
 
 Astro:AddCallback(
     ModCallbacks.MC_USE_ITEM,
-    ---@param collectibleID CollectibleType
-    ---@param rngObj RNG
-    ---@param playerWhoUsedItem EntityPlayer
-    ---@param useFlags UseFlag
-    ---@param activeSlot ActiveSlot
-    ---@param varData integer
-    function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags, activeSlot, varData)
-        -- if Astro:FindIndex(banRooms, Game():GetLevel():GetCurrentRoom():GetType()) ~= -1 then
-        --     return {
-        --         Discharge = false,
-        --         Remove = false,
-        --         ShowAnim = false,
-        --     }
-        -- end
+    function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags)
+        if useFlags & UseFlag.USE_CARBATTERY ~= 0 then return end
 
-        if Game():GetLevel():GetCurrentRoom():GetType() ~= RoomType.ROOM_SUPERSECRET then
-            return {
-                Discharge = false,
-                Remove = false,
-                ShowAnim = false,
-            }
+        local pool = {}
+        for _, entity in ipairs(Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)) do
+            local pickup = entity:ToPickup()
+            if pickup and pickup:Exists() and not pickup:IsDead() and pickup.SubType > 0 then
+                if #pool == 0 then pool = Astro:CreateBarrenPool() end
+                local newItem = table.remove(pool, rngObj:RandomInt(#pool) + 1)
+                local price, autoPrice = pickup.Price, pickup.AutoUpdatePrice
+                local shopId, options = pickup.ShopItemId, pickup.OptionsPickupIndex
+
+                pickup:Morph(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE, newItem, true)
+                pickup.ShopItemId = shopId
+                pickup.Price = price
+                pickup.AutoUpdatePrice = autoPrice
+                pickup.OptionsPickupIndex = options
+            end
         end
 
-        local inventory = Astro:getPlayerInventory(playerWhoUsedItem, false)
-        local rng = playerWhoUsedItem:GetCollectibleRNG(Astro.Collectible.CAINS_SECRET_BAG)
-        local optionsPickupIndex = Astro.Collectible.CAINS_SECRET_BAG * 10000
-
-        local hadCollectable = Astro:GetRandomCollectibles(inventory, rng, 1, Astro.Collectible.CAINS_SECRET_BAG, true)[1]
-
-        if hadCollectable ~= nil then
-            playerWhoUsedItem:RemoveCollectible(hadCollectable)
-            Astro:SpawnCollectible(hadCollectable, playerWhoUsedItem.Position, optionsPickupIndex)
-        end
-
-        Astro:SpawnCollectible(Astro:GetBarrenPoolCollectible(rng), playerWhoUsedItem.Position, optionsPickupIndex)
+        Astro:Spawn(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COIN, CoinSubType.COIN_LUCKYPENNY, playerWhoUsedItem.Position)
 
         return {
             Discharge = true,

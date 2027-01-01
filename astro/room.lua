@@ -1,3 +1,33 @@
+-- 더러운 침대방(클로버룸)
+function Astro:CreateBarrenPool()
+    return {
+        CollectibleType.COLLECTIBLE_MY_REFLECTION,
+        CollectibleType.COLLECTIBLE_LUCKY_FOOT,
+        --CollectibleType.COLLECTIBLE_TOUGH_LOVE,
+        CollectibleType.COLLECTIBLE_MAGIC_SCAB,
+        CollectibleType.COLLECTIBLE_LATCH_KEY,
+        CollectibleType.COLLECTIBLE_MOMS_PEARLS,
+        CollectibleType.COLLECTIBLE_HOLY_LIGHT,
+        CollectibleType.COLLECTIBLE_ATHAME,
+        --CollectibleType.COLLECTIBLE_APPLE,
+        CollectibleType.COLLECTIBLE_PARASITOID,
+        CollectibleType.COLLECTIBLE_YO_LISTEN,
+        CollectibleType.COLLECTIBLE_GHOST_PEPPER,
+        CollectibleType.COLLECTIBLE_BIRDS_EYE,
+        CollectibleType.COLLECTIBLE_LODESTONE,
+        CollectibleType.COLLECTIBLE_EVIL_CHARM,
+        CollectibleType.COLLECTIBLE_GLASS_EYE,
+        CollectibleType.COLLECTIBLE_DADS_LOST_COIN,
+        Astro.Collectible.CLOVER,
+        Astro.Collectible.FORTUNE_COIN,
+        Astro.Collectible.PIRATE_MAP,
+        Astro.Collectible.DIVINE_LIGHT,
+        Astro.Collectible.BLOOD_OF_HATRED,
+        Astro.Collectible.ACUTE_SINUSITIS,
+        Astro.Collectible.AMAZING_CHAOS_SCROLL,
+    }
+end
+
 Astro:AddCallback(
     ModCallbacks.MC_POST_GAME_STARTED,
     function(_, isContinued)
@@ -68,33 +98,7 @@ Astro:AddCallback(
                 CollectibleType.COLLECTIBLE_SWARM
             }
 
-            -- 더러운 침대방(클로버룸)
-            Astro.Data.BarrenPool = {
-                CollectibleType.COLLECTIBLE_MY_REFLECTION,
-                CollectibleType.COLLECTIBLE_LUCKY_FOOT,
-                --CollectibleType.COLLECTIBLE_TOUGH_LOVE,
-                CollectibleType.COLLECTIBLE_MAGIC_SCAB,
-                CollectibleType.COLLECTIBLE_LATCH_KEY,
-                CollectibleType.COLLECTIBLE_MOMS_PEARLS,
-                CollectibleType.COLLECTIBLE_HOLY_LIGHT,
-                CollectibleType.COLLECTIBLE_ATHAME,
-                --CollectibleType.COLLECTIBLE_APPLE,
-                CollectibleType.COLLECTIBLE_PARASITOID,
-                CollectibleType.COLLECTIBLE_YO_LISTEN,
-                CollectibleType.COLLECTIBLE_GHOST_PEPPER,
-                CollectibleType.COLLECTIBLE_BIRDS_EYE,
-                CollectibleType.COLLECTIBLE_LODESTONE,
-                CollectibleType.COLLECTIBLE_EVIL_CHARM,
-                CollectibleType.COLLECTIBLE_GLASS_EYE,
-                CollectibleType.COLLECTIBLE_DADS_LOST_COIN,
-                Astro.Collectible.CLOVER,
-                Astro.Collectible.FORTUNE_COIN,
-                Astro.Collectible.PIRATE_MAP,
-                Astro.Collectible.DIVINE_LIGHT,
-                Astro.Collectible.BLOOD_OF_HATRED,
-                Astro.Collectible.ACUTE_SINUSITIS,
-                Astro.Collectible.AMAZING_CHAOS_SCROLL,
-            }
+            Astro.Data.BarrenPool = Astro:CreateBarrenPool()
 
             -- 아케이드방
             Astro.Data.ArcadePool = {
