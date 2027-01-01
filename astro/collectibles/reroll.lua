@@ -8,12 +8,13 @@ local ANIMATION_REPEAT_COUNT = 3
 
 
 
----@alias RerollConditionResult { reroll: boolean, newItem: CollectibleType, modifierName: string }
+---@alias RerollConditionResult { reroll: boolean, newItem: CollectibleType, modifierName: string, isUpgrade?: boolean }
 
 ---@type (fun(selectedCollectible: CollectibleType, itemPoolType: ItemPoolType, decrease: boolean, seed: integer): boolean | RerollConditionResult[])[]
 Astro.RerollConditions = {}
 
 local rerollTable = {}
+local upgradeLimits = require("astro.collectibles.upgrade-limits")
 
 ---@param condition fun(selectedCollectible: CollectibleType, itemPoolType: ItemPoolType, decrease: boolean, seed: integer): boolean | RerollConditionResult
 function Astro:AddRerollCondition(condition)
@@ -39,9 +40,18 @@ local function CheckReroll(selectedCollectible, itemPoolType, decrease, seed)
             result.reroll = conditionResult or result.reroll
         elseif type(conditionResult) == 'table' then
             local conditionResult = conditionResult --[[@as RerollConditionResult]]
-            result.newItem = conditionResult.newItem or result.newItem
-            result.reroll = conditionResult.reroll or result.reroll
-            result.modifierName = conditionResult.modifierName or result.modifierName
+            local ticket
+            if conditionResult.isUpgrade and decrease then
+                ticket = upgradeLimits.Prepare(selectedCollectible, conditionResult.newItem, itemPoolType, seed)
+            end
+            if not conditionResult.isUpgrade or ticket then
+                if conditionResult.newItem then
+                    result.newItem = conditionResult.newItem
+                    result.upgradeTicket = ticket
+                end
+                result.reroll = conditionResult.reroll or result.reroll
+                result.modifierName = conditionResult.modifierName or result.modifierName
+            end
         end
     end
 
@@ -66,6 +76,10 @@ Astro:AddCallback(
 
         if rerollConditionResult.reroll and itemConfigitem:HasTags(ItemConfig.TAG_QUEST) == false and selectedCollectible ~= CollectibleType.COLLECTIBLE_BREAKFAST then
             local newCollectable = rerollConditionResult.newItem or itemPool:GetCollectible(itemPoolType, decrease, rng:Next())
+
+            if rerollConditionResult.upgradeTicket then
+                upgradeLimits.Reserve(rerollConditionResult.upgradeTicket)
+            end
 
             if rerollTable[newCollectable] then
                 table.insert(rerollTable[newCollectable], selectedCollectible)
@@ -112,6 +126,7 @@ Astro:AddCallback(
         end
 
         local entities = Isaac.GetRoomEntities()
+        upgradeLimits.FinishUpdate(entities)
 
         for _, entity in ipairs(entities) do
             local pickup = entity:ToPickup()

@@ -177,6 +177,7 @@ Astro:AddCallback(
                     return {
                         reroll = true,
                         newItem = upgradeId,
+                        isUpgrade = true,
                         modifierName = "Planet Upgrade"
                     }
                 end
@@ -193,6 +194,7 @@ Astro:AddCallback(
                     return {
                         reroll = true,
                         newItem = upgradeId,
+                        isUpgrade = true,
                         modifierName = "Item Upgrade"
                     }
                 end
