@@ -330,7 +330,8 @@
 		<info text="Single use"/>
 	</collectible>
 	<collectible id="84">
-		<info text="Removes 1 held item and spawns the removed item and 2 bedroom items. Picking up one makes the others disappear"/>
+		<info text="Rerolls all pedestal items in the room to bedroom items"/>
+		<info text="If there are no pedestal items, spawn a lucky penny"/>
 		<info text="Fully charges upon starting a floor"/>
 	</collectible>
 	<collectible id="85">

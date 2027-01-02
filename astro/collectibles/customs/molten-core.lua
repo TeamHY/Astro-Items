@@ -1,3 +1,27 @@
+Astro.Collectible.MOLTEN_CORE = Isaac.GetItemIdByName("Molten Core")
+
+Astro:AddCallback(
+    Astro.Callbacks.MOD_INIT,
+    function()
+        if EID then
+            Astro.EID:AddCollectible(
+                Astro.Collectible.MOLTEN_CORE,
+                "초고열 용광로",
+                "",
+                "사용 시 소지중인 장신구를 흡수해 효과를 영구적으로 얻습니다." ..
+                "#흡수된 장신구는 {{ColorGold}}황금{{CR}} 형태로 흡수됩니다."
+            )
+
+            Astro.EID:AddCollectible(
+                Astro.Collectible.MOLTEN_CORE,
+                "Molten Core", "",
+                "{{Trinket}} Consumes Isaac's held trinkets and grants its {{ColorGold}}golden{{CR}} effects permanently",
+                nil, "en_us"
+            )
+        end
+    end
+)
+--[[
 -- 지속 시간(초). 0으로 설정하면 해당 연출을 끕니다.
 local LAVA_SECONDS = 5
 local SOUND_SECONDS = 5
@@ -117,33 +141,9 @@ Astro:AddCallback(ModCallbacks.MC_POST_EFFECT_RENDER, function(_, anchor, offset
     end
 end, LAVA_VARIANT)
 
-
 Astro:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, StopLava)
 Astro:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, StopLava)
-
-Astro.Collectible.MOLTEN_CORE = Isaac.GetItemIdByName("Molten Core")
-
-Astro:AddCallback(
-    Astro.Callbacks.MOD_INIT,
-    function()
-        if EID then
-            Astro.EID:AddCollectible(
-                Astro.Collectible.MOLTEN_CORE,
-                "초고열 용광로",
-                "",
-                "사용 시 소지중인 장신구를 흡수해 효과를 영구적으로 얻습니다." ..
-                "#흡수된 장신구는 {{ColorGold}}황금{{CR}} 형태로 흡수됩니다."
-            )
-
-            Astro.EID:AddCollectible(
-                Astro.Collectible.MOLTEN_CORE,
-                "Molten Core", "",
-                "{{Trinket}} Consumes Isaac's held trinkets and grants its {{ColorGold}}golden{{CR}} effects permanently",
-                nil, "en_us"
-            )
-        end
-    end
-)
+]]
 
 Astro:AddCallback(
     ModCallbacks.MC_USE_ITEM,
