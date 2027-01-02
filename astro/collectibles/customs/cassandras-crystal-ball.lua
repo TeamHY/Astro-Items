@@ -2,6 +2,13 @@ Astro.Collectible.CASSANDRAS_CRYSTAL_BALL = Isaac.GetItemIdByName("Cassandra's C
 
 local ITEM_ID = Astro.Collectible.CASSANDRAS_CRYSTAL_BALL
 
+-- 일반 업그레이드 목록은 이 파일보다 나중에 로드되므로 사용과 미리보기 시점에 조회합니다.
+local function GetUpgradeId(itemId)
+    if Astro.PLANET_UPGRADE_LIST and Astro.PLANET_UPGRADE_LIST[itemId] then return nil end
+    local upgrade = Astro.UPGRADE_LIST and Astro.UPGRADE_LIST[itemId]
+    if upgrade and upgrade.Id and upgrade.Id > 0 then return upgrade.Id end
+end
+
 ---
 
 Astro:AddCallback(
@@ -13,7 +20,7 @@ Astro:AddCallback(
                 "카산드라의 수정 구슬",
                 "믿지 못할 미래",
                 "!!! 일회용 !!!" ..
-                "#사용 시 그 방의 아이템을 업그레이드합니다."
+                "#사용 시 방 안의 일반 업그레이드 대상 아이템을 모두 업그레이드합니다.#{{ArrowGrayRight}} 행성 아이템은 제외됩니다."
             )
             EID:addPlayerCondition(
                 "5.100." .. tostring(ITEM_ID),
@@ -29,7 +36,7 @@ Astro:AddCallback(
                 ITEM_ID,
                 "Cassandra's Crystal Ball", "",
                 "!!! SINGLE USE !!!" ..
-                "#Upgrades items in the room",
+                "#Upgrades all eligible items in the room from the regular upgrade list#{{ArrowGrayRight}} Excludes planets",
                 nil, "en_us"
             )
             EID:addPlayerCondition(
@@ -45,7 +52,7 @@ Astro:AddCallback(
             EID:addDescriptionModifier(
                 "Cassandra's Crystal Ball Modifier",
                 function(descObj)
-                    if descObj.ObjType ~= 5 or descObj.ObjVariant ~= 100 or not Astro.UPGRADE_LIST[descObj.ObjSubType] then
+                    if descObj.ObjType ~= 5 or descObj.ObjVariant ~= 100 or not GetUpgradeId(descObj.ObjSubType) then
                         return false
                     end
 
@@ -57,7 +64,8 @@ Astro:AddCallback(
                     end
                 end,
                 function(descObj)
-                    local id = Astro.UPGRADE_LIST[descObj.ObjSubType].Id
+                    local id = GetUpgradeId(descObj.ObjSubType)
+                    if not id then return descObj end
                     local newItemName = "{{Collectible" .. id .. "}} " .. EID:getObjectName(5, 100, id)
                     local text = EID:getLanguage() == "ko_kr" and ("{{ColorYellow}}" .. newItemName .. "{{CR}}" .. Astro:PickJosa(newItemName, "으로/로") .. " 변환") or ("Rerolls to {{ColorYellow}}" .. newItemName .. "{{CR}}")
 
@@ -80,10 +88,10 @@ Astro:AddCallback(
     function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags, activeSlot, varData)
         for _, entity in ipairs(Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)) do
             local pickup = entity:ToPickup()
-            local upgrade = Astro.UPGRADE_LIST[pickup.SubType]
+            local upgradeId = GetUpgradeId(pickup.SubType)
 
-            if upgrade then
-                pickup:Morph(pickup.Type, pickup.Variant, upgrade.Id, true)
+            if upgradeId then
+                pickup:Morph(pickup.Type, pickup.Variant, upgradeId, true)
                 pickup.Touched = false
                 Game():SpawnParticles(pickup.Position, EffectVariant.POOF01, 1, 0)
             end
