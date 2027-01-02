@@ -53,6 +53,17 @@ local function CheckKillSwitch()
     return false
 end
 
+local function RestartRoom(level, currentRoom, player)
+    currentRoom:RespawnEnemies()
+
+    local writableRoomDesc = level:GetRoomByIdx(level:GetCurrentRoomIndex())
+    writableRoomDesc.Flags = writableRoomDesc.Flags | RoomDescriptor.FLAG_NO_REWARD
+    currentRoom:Update()
+
+    player:AnimateCollectible(Astro.Collectible.ALCOHOL_BOTTLE)
+    player:UseActiveItem(CollectibleType.COLLECTIBLE_BOOK_OF_SHADOWS, UseFlag.USE_NOANIM | UseFlag.USE_NOANNOUNCER)
+end
+
 Astro:AddCallback(
     ModCallbacks.MC_POST_NEW_ROOM,
     function()
@@ -74,14 +85,11 @@ Astro:AddCallback(
                 local float = rng:RandomFloat()
                 
                 if float < chance and not CheckKillSwitch() then
-                    currentRoom:RespawnEnemies()
-
-                    local writableRoomDesc = level:GetRoomByIdx(level:GetCurrentRoomIndex())
-                    writableRoomDesc.Flags = writableRoomDesc.Flags | RoomDescriptor.FLAG_NO_REWARD
-                    currentRoom:Update()
-
-                    player:AnimateCollectible(Astro.Collectible.ALCOHOL_BOTTLE)
-                    player:UseActiveItem(CollectibleType.COLLECTIBLE_BOOK_OF_SHADOWS, UseFlag.USE_NOANIM | UseFlag.USE_NOANNOUNCER)
+                    if Astro.Fight and Astro.Fight.RunAlcoholBottleRestart then
+                        Astro.Fight:RunAlcoholBottleRestart(RestartRoom, level, currentRoom, player)
+                    else
+                        RestartRoom(level, currentRoom, player)
+                    end
 
                     local sfx = SFXManager()
                     if SoundEffect.SOUND_BOOK_SHADOWS_START and sfx:IsPlaying(SoundEffect.SOUND_BOOK_SHADOWS_START) then
