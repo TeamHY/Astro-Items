@@ -7,6 +7,11 @@ local ALL_STAT_MULTIPLIER = 1.1
 
 ---
 
+local function GetUpgradeId(itemId)
+    local upgrade = Astro.PLANETARIUM_UPGRADE_LIST and Astro.PLANETARIUM_UPGRADE_LIST[itemId]
+    if upgrade and upgrade.Id and upgrade.Id > 0 then return upgrade.Id end
+end
+
 Astro:AddCallback(
     Astro.Callbacks.MOD_INIT,
     function(_)
@@ -89,7 +94,7 @@ Astro:AddCallback(
             end
 
             local function AlbireoModifierCondition(descObj)
-                if descObj.ObjType == 5 and descObj.ObjVariant == 100 then
+                if descObj.ObjType == 5 and descObj.ObjVariant == 100 and GetUpgradeId(descObj.ObjSubType) then
                     local numPlayers = Game():GetNumPlayers()
                     for i = 0, numPlayers - 1 do
                         local player = Isaac.GetPlayer(i)
@@ -101,12 +106,10 @@ Astro:AddCallback(
             end
 
             local function AlbireoModifierCallback(descObj)
-                for targetItemId, newItemData in pairs(Astro.PLANETARIUM_UPGRADE_LIST) do
-                    if descObj.ObjSubType == targetItemId then
-                        local iconStr = "#{{Collectible" .. Astro.Collectible.ALBIREO .. "}} "
-                        local text = GetMorphString(newItemData.Id)
-                        EID:appendToDescription(descObj, iconStr .. text)
-                    end
+                local upgradeId = GetUpgradeId(descObj.ObjSubType)
+                if upgradeId then
+                    local iconStr = "#{{Collectible" .. Astro.Collectible.ALBIREO .. "}} "
+                    EID:appendToDescription(descObj, iconStr .. GetMorphString(upgradeId))
                 end
                 return descObj
             end
@@ -129,10 +132,10 @@ Astro:AddCallback(
     function(_, collectibleID, rngObj, playerWhoUsedItem, useFlags, activeSlot, varData)
         for _, entity in ipairs(Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)) do
             local pickup = entity:ToPickup()
-            local id = pickup.SubType
+            local upgradeId = GetUpgradeId(pickup.SubType)
 
-            if Astro.PLANETARIUM_UPGRADE_LIST[id] then
-                pickup:Morph(pickup.Type, pickup.Variant, Astro.PLANETARIUM_UPGRADE_LIST[id].Id, true)
+            if upgradeId then
+                pickup:Morph(pickup.Type, pickup.Variant, upgradeId, true)
                 pickup.Touched = false
                 Game():SpawnParticles(pickup.Position + Vector(0, 0.1), ALIBREO_POOF_VARIANT, 1, 0)
             end
