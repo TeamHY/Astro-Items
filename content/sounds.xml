@@ -87,4 +87,7 @@
     <sound name="AstroUpgradeSuccess">
         <sample weight="1" path="feedback/perfection-spawn.wav" />
     </sound>
+    <sound name="AstroMoltenCoreLava">
+        <sample weight="1" path="feedback/molten-core-lava.wav" />
+    </sound>
 </sounds>

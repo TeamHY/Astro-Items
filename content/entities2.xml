@@ -128,4 +128,5 @@
     </entity>
     <entity name="Onion Crit" anm2path="onion_crit.anm2" id="1000" variant="3124" subtype="0" collisionMass="0" friction="1">
     </entity>
+    <entity name="Astro Molten Core Lava" anm2path="ui/molten-core-lava.anm2" id="1000" variant="3125" subtype="0" collisionDamage="0" collisionRadius="0" collisionMass="0" shadowSize="0" friction="1" />
 </entities>
