@@ -1,6 +1,6 @@
 ---
 
-local USE_SOUND = Isaac.GetSoundIdByName("Specialsummon")
+local USE_SOUND = Isaac.GetSoundIdByName("RiteofAramesir")
 
 local USE_SOUND_VOLUME = 1 -- 0 ~ 1
 
@@ -87,7 +87,6 @@ Astro:AddCallback(
             }
         end
 
-        playerWhoUsedItem:AnimateCollectible(closestConfig.ID, "UseItem", "PlayerPickupSparkle")
         playerWhoUsedItem:QueueItem(closestConfig)
 
         SFXManager():Play(USE_SOUND, USE_SOUND_VOLUME)
@@ -101,7 +100,7 @@ Astro:AddCallback(
         return {
             Discharge = true,
             Remove = not isHero,
-            ShowAnim = false,
+            ShowAnim = true,
         }
     end,
     Astro.Collectible.CURSE_OF_ARAMATIR
