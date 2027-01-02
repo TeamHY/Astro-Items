@@ -1,4 +1,5 @@
 ---
+local hasMarkedEnemies = false
 
 local SPAWN_CHANCE = 0.5
 
@@ -103,6 +104,7 @@ Astro:AddCallback(
                     damageFlags & DamageFlag.DAMAGE_LASER == DamageFlag.DAMAGE_LASER or
                     source.Type == EntityType.ENTITY_KNIFE
              then
+                hasMarkedEnemies = true
                 entityData.AquariusSynergy = {
                     Source = player,
                     StartTime = Game().TimeCounter,
@@ -116,12 +118,15 @@ Astro:AddCallback(
 Astro:AddCallback(
     ModCallbacks.MC_POST_UPDATE,
     function()
+        if not hasMarkedEnemies then return end
+        hasMarkedEnemies = false
         local entities = Isaac.GetRoomEntities()
 
         for _, entity in ipairs(entities) do
             local data = entity:GetData().AquariusSynergy
 
             if data ~= nil then
+                hasMarkedEnemies = true
                 ---@type EntityPlayer
                 local player = data.Source
 

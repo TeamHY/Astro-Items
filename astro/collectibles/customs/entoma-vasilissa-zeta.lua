@@ -79,7 +79,7 @@ Astro:AddCallback(
     ---@param familiar EntityFamiliar
     function(_, familiar)
         if familiar.FrameCount % 20 == 2 then
-            ents = Isaac.GetRoomEntities()
+            local ents = Isaac.GetRoomEntities()
             for i=1,#ents do
                 if ents[i]:IsVulnerableEnemy() then
                     if familiar.Target == nil or ents[i].HitPoints > familiar.Target.HitPoints then if ents[i].Size > 3 then
@@ -98,12 +98,15 @@ Astro:AddCallback(
 
         if familiar.Velocity:Length() > 8 then familiar.Velocity:Resize(8) end
 
-        if familiar.FrameCount % 3 == familiar.Index % 3 then
-            ents = Isaac.GetRoomEntities()
+        if familiar.FrameCount > 40 and familiar.FrameCount % 3 == familiar.Index % 3 then
+            local pos = familiar.Position
+            local range = familiar.Size + 32
+            local ents = Isaac.FindInRadius(pos, range)
             for i=1,#ents do
-                off = ents[i].Position - familiar.Position
-                if ents[i]:IsVulnerableEnemy() and math.abs(off.X) + math.abs(off.Y) < familiar.Size+32 and familiar.FrameCount > 40 then
+                local off = ents[i].Position - pos
+                if ents[i]:IsVulnerableEnemy() and math.abs(off.X) + math.abs(off.Y) < range then
                     familiar:Kill()
+                    break
                 end
             end
         end

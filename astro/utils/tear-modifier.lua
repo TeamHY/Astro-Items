@@ -466,6 +466,8 @@ function TearModifier.New(params)
     --#endregion
 
     --#region LASER CODE (the scary one)
+    local laserKey = "ASTRO_" .. self.Name
+    local laserDisabledKey = laserKey .. "_Disabled"
     ---@param laser EntityLaser
     Mod:AddCallback(ModCallbacks.MC_POST_LASER_INIT, function (_, laser)
         if not laser.SpawnerEntity or laser:GetData()["ASTRO_" .. self.Name .. "_Disabled"] then
@@ -490,7 +492,10 @@ function TearModifier.New(params)
 
     ---@param laser EntityLaser
     Mod:AddCallback(ModCallbacks.MC_POST_LASER_UPDATE, function (_, laser)
-        if not laser.SpawnerEntity or laser:GetData()["ASTRO_" .. self.Name .. "_Disabled"] then
+        local spawner = laser.SpawnerEntity
+        if not spawner then return end
+        local data = laser:GetData()
+        if data[laserDisabledKey] then
             return
         end
 
@@ -498,40 +503,46 @@ function TearModifier.New(params)
             return
         end
 
-        local player = laser.SpawnerEntity:ToFamiliar() and laser.SpawnerEntity:ToFamiliar().Player or laser.SpawnerEntity:ToPlayer()
+        local familiar = spawner:ToFamiliar()
+        local player = familiar and familiar.Player or spawner:ToPlayer()
         if player and self:CheckKnifeLaserAffected(player, laser) then
             local sprite = laser:GetSprite()
             if self.Color then
                 sprite.Color:SetColorize(self.Color.R + 0.3, self.Color.G + 0.2, self.Color.B + 0.2, 1)
             end
 
-            laser:GetData()["ASTRO_" .. self.Name] = true
-        elseif laser:GetData()["ASTRO_" .. self.Name] then
-            laser:GetData()["ASTRO_" .. self.Name] = false
+            data[laserKey] = true
+        elseif data[laserKey] then
+            data[laserKey] = false
             laser:GetSprite().Color = laser.SpawnerEntity:ToPlayer().LaserColor or Color.Default ---@diagnostic disable-line: undefined-field
         end
 
-        if laser:GetData()["ASTRO_" .. self.Name] then
+        if data[laserKey] then
             self:PostUpdate(laser)
 
-            local room = game:GetRoom()
+            -- Skip the empty default grid handler, preserving enemy hit order.
+            local room = self.PostGridCollision ~= TearModifier.PostGridCollision and game:GetRoom()
             local samples = laser:GetNonOptimizedSamples()
-            local collidedWidthGrid = {}
+            local collidedWidthGrid = room and {}
             local collidedWithEntity = {}
             for i = 0, #samples - 1 do
                 local point = samples:Get(i) ---@diagnostic disable-line: undefined-field
-                local gridEnt = room:GetGridEntityFromPos(point)
-                if gridEnt and not collidedWidthGrid[gridEnt:GetGridIndex()] then
-                    self:PostGridCollision(laser, point)
-                    collidedWidthGrid[gridEnt:GetGridIndex()] = true
+                if room then
+                    local gridEnt = room:GetGridEntityFromPos(point)
+                    local index = gridEnt and gridEnt:GetGridIndex()
+                    if index and not collidedWidthGrid[index] then
+                        self:PostGridCollision(laser, point)
+                        collidedWidthGrid[index] = true
+                    end
                 end
 
                 for _, entity in ipairs(Isaac.FindInRadius(point, laser.Size, EntityPartition.ENEMY)) do
                     local npc = entity:ToNPC()
                     if npc then
-                        if not collidedWithEntity[GetPtrHash(npc)] then
+                        local hash = GetPtrHash(npc)
+                        if not collidedWithEntity[hash] then
                             if not self:PreEntityCollision(laser, npc, false) then
-                                collidedWithEntity[GetPtrHash(npc)] = true
+                                collidedWithEntity[hash] = true
                             end
 
                             if self:IsOnCooldown(npc, self.Cooldown.Laser) then
@@ -548,7 +559,8 @@ function TearModifier.New(params)
 
     ---@param laser EntityLaser
     Mod:AddCallback(ModCallbacks.MC_POST_LASER_RENDER, function (_, laser, offset)
-        if laser:GetData()["ASTRO_" .. self.Name] and not laser:GetData()["ASTRO_" .. self.Name .. "_Disabled"] then
+        local data = laser:GetData()
+        if data[laserKey] and not data[laserDisabledKey] then
             self:PostRender(laser, offset)
         end
     end)

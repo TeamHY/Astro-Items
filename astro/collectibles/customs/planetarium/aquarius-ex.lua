@@ -1,4 +1,5 @@
 local hiddenItemManager = require("astro.lib.hidden_item_manager")
+local hasMarkedEnemies = false
 
 Astro.Collectible.AQUARIUS_EX = Isaac.GetItemIdByName("Aquarius EX")
 
@@ -52,6 +53,7 @@ Astro:AddCallback(
                     damageFlags & DamageFlag.DAMAGE_LASER == DamageFlag.DAMAGE_LASER or
                     source.Type == EntityType.ENTITY_KNIFE
              then
+                hasMarkedEnemies = true
                 entity:GetData().Aquarius = {
                     Source = player,
                     Delay = math.floor(7 / player:GetCollectibleNum(Astro.Collectible.AQUARIUS_EX)) --몬스터에게 나오는 눈물 설정하는 곳
@@ -64,12 +66,15 @@ Astro:AddCallback(
 Astro:AddCallback(
     ModCallbacks.MC_POST_UPDATE,
     function()
+        if not hasMarkedEnemies then return end
+        hasMarkedEnemies = false
         local entities = Isaac.GetRoomEntities()
 
         for _, entity in ipairs(entities) do
             local data = entity:GetData().Aquarius
 
             if data ~= nil then
+                hasMarkedEnemies = true
                 ---@type EntityPlayer
                 local player = data.Source
 

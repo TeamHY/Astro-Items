@@ -65,23 +65,24 @@ Astro:AddCallback(
     ---@param decrease boolean
     ---@param seed integer
     function(_, selectedCollectible, itemPoolType, decrease, seed)
-        local itemPool = Game():GetItemPool()
-        local itemConfig = Isaac.GetItemConfig()
-        local itemConfigitem = itemConfig:GetCollectible(selectedCollectible)
-
-        local rng = RNG()
-        rng:SetSeed(seed, 35)
-
         local rerollConditionResult = CheckReroll(selectedCollectible, itemPoolType, decrease, seed)
 
-        if rerollConditionResult.reroll and itemConfigitem:HasTags(ItemConfig.TAG_QUEST) == false and selectedCollectible ~= CollectibleType.COLLECTIBLE_BREAKFAST then
-            local newCollectable = rerollConditionResult.newItem or itemPool:GetCollectible(itemPoolType, decrease, rng:Next())
+        if not rerollConditionResult.reroll then return end
+        local item = Isaac.GetItemConfig():GetCollectible(selectedCollectible)
+        if item:HasTags(ItemConfig.TAG_QUEST) == false and selectedCollectible ~= CollectibleType.COLLECTIBLE_BREAKFAST then
+            local newCollectable = rerollConditionResult.newItem
+            if not newCollectable then
+                local rng = RNG()
+                rng:SetSeed(seed, 35)
+                newCollectable = Game():GetItemPool():GetCollectible(itemPoolType, decrease, rng:Next())
+            end
 
             if rerollConditionResult.upgradeTicket then
                 upgradeLimits.Reserve(rerollConditionResult.upgradeTicket)
             end
 
             if rerollTable[newCollectable] then
+                rerollTable[newCollectable].checked = nil
                 table.insert(rerollTable[newCollectable], selectedCollectible)
             else
                 rerollTable[newCollectable] = { selectedCollectible }
@@ -99,6 +100,21 @@ Astro:AddCallback(
 ---@type {target: EntityPickup, sprite: Sprite, loops: number}[]
 local rerollAnimationList = {}
 
+local function ClearAnimations()
+    rerollTable = {}
+    rerollAnimationList = {}
+end
+
+Astro:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, ClearAnimations)
+Astro:AddCallback(Astro.SaveManager.SaveCallbacks.PRE_GLOWING_HOURGLASS_RESET, ClearAnimations)
+Astro:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    -- Rolls for the incoming room may precede this callback.
+    for id, queue in pairs(rerollTable) do
+        if queue.checked then rerollTable[id] = nil end
+    end
+end)
+
+
 ---@param collectible CollectibleType
 ---@return Sprite
 local function CreateRerollAnimationSprite(collectible)
@@ -106,7 +122,7 @@ local function CreateRerollAnimationSprite(collectible)
     local itemConfigitem = itemConfig:GetCollectible(collectible)
 
     local sprite = Sprite()
-    sprite:Load("gfx/reroll_collectible.anm2", true)
+    sprite:Load("gfx/reroll_collectible.anm2", false)
     sprite:ReplaceSpritesheet(0, itemConfigitem.GfxFileName)
     sprite:LoadGraphics()
     sprite:Play("Idle", true)
@@ -125,8 +141,18 @@ Astro:AddCallback(
             end
         end
 
-        local entities = Isaac.GetRoomEntities()
-        upgradeLimits.FinishUpdate(entities)
+        local pending = upgradeLimits.HasPending()
+        if not next(rerollTable) and not pending then return end
+        local entities
+        if pending then
+            -- Keep the original entity order for competing upgrade reservations.
+            entities = Isaac.GetRoomEntities()
+            upgradeLimits.FinishUpdate(entities)
+            if not next(rerollTable) then return end
+        else
+            entities = Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)
+        end
+        for _, queue in pairs(rerollTable) do queue.checked = true end
 
         for _, entity in ipairs(entities) do
             local pickup = entity:ToPickup()
@@ -149,6 +175,7 @@ Astro:AddCallback(
 Astro:AddCallback(
     ModCallbacks.MC_POST_RENDER,
     function(_)
+        if #rerollAnimationList == 0 then return end
         local updatedAnimationList = {}
 
         ---@type { [integer]: {target: EntityPickup, sprite: Sprite, loops: number}[] }
@@ -182,7 +209,7 @@ Astro:AddCallback(
                         local yOffset = -((math.floor((i - 1) / MAX_ROW_NUM) * 50) + 80)
                         local position = Astro:ToScreen(target.Position + Vector(xOffset, yOffset))
 
-                        sprite:Render(position, Vector(0, 0), Vector(0, 0))
+                    sprite:Render(position, Vector.Zero, Vector.Zero)
                         table.insert(updatedAnimationList, value)
                     else
                         value.loops = value.loops - 1

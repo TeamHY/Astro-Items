@@ -143,6 +143,16 @@ Astro:AddCallback(
 )
 
 local previousStates = {}
+local rockIndices = {}
+local gridSpawn = REPENTOGON and ModCallbacks.MC_POST_GRID_ENTITY_SPAWN
+local refreshRocks = true
+
+if gridSpawn then
+    Astro:AddCallback(gridSpawn, function(_, grid)
+        if grid:ToRock() then refreshRocks = true end
+    end)
+end
+
 
 Astro:AddCallback(
     ModCallbacks.MC_POST_GAME_STARTED,
@@ -162,6 +172,8 @@ Astro:AddCallback(
     ModCallbacks.MC_POST_NEW_ROOM,
     function(_)
         previousStates = {}
+        rockIndices = {}
+        refreshRocks = false
         local room = Game():GetRoom()
 
         for i = 0, room:GetGridSize() - 1 do
@@ -169,6 +181,7 @@ Astro:AddCallback(
 
             if grid and grid:ToRock() then
                 previousStates[i] = grid.State
+                if gridSpawn then rockIndices[#rockIndices + 1] = i end
             end
         end
     end
@@ -181,19 +194,30 @@ Astro:AddCallback(
         if not player:HasCollectible(Astro.Collectible.LEO_EX) then return end
 
         local room = Game():GetRoom()
-        for i = 0, room:GetGridSize() do
-            local grid = room:GetGridEntity(i)
+        local threshold, pData
+        local getGrid = room.GetGridEntity
+        local rebuild = not gridSpawn or refreshRocks
+        if gridSpawn and refreshRocks then rockIndices = {} end
+        refreshRocks = false
+        local count = rebuild and room:GetGridSize() or #rockIndices
+        for n = 1, count do
+            local i = rebuild and n - 1 or rockIndices[n]
+            local grid = getGrid(room, i)
 
             if grid and grid:ToRock() then
+                if gridSpawn and rebuild then rockIndices[#rockIndices + 1] = i end
                 local currentState = grid.State
                 local prevState = previousStates[i] or 0
 
                 if prevState ~= 2 and currentState == 2 then
-                    local leoNum = player:GetCollectibleNum(Astro.Collectible.LEO_EX)
-                    local pData = Astro:GetPersistentPlayerData(player)
+                    if not pData then
+                        local leoNum = player:GetCollectibleNum(Astro.Collectible.LEO_EX)
+                        pData = Astro:GetPersistentPlayerData(player)
+                        threshold = math.min(math.ceil(ROCK_COUNT / 2), ROCK_COUNT - leoNum + 1)
+                    end
                     pData["LeoEXDestroyCount"] = pData["LeoEXDestroyCount"] + 1
                     
-                    if pData["LeoEXDestroyCount"] % math.min(math.ceil(ROCK_COUNT / 2), ROCK_COUNT - leoNum + 1) == 0 then
+                    if pData["LeoEXDestroyCount"] % threshold == 0 then
                         pData["LeoEXStack"] = math.min(12, pData["LeoEXStack"] + 1)
                     end
                 end

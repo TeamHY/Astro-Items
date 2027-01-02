@@ -76,12 +76,13 @@ Astro:AddCallback(
         effect.Position = player.Position + Vector(0, -10)
         effect.Velocity = player.Velocity
 
-        for _, entity in ipairs(Isaac.GetRoomEntities()) do
+        local pos = effect.Position
+        for _, entity in ipairs(Isaac.FindInRadius(pos, HALO_RADIUS + 1)) do
             if not (entity:IsVulnerableEnemy() and entity.Type ~= EntityType.ENTITY_FIREPLACE) then
                 goto continue
             end
 
-            local distance = effect.Position:Distance(entity.Position)
+            local distance = pos:Distance(entity.Position)
             if distance <= HALO_RADIUS then
                 entity:AddSlowing(EntityRef(effect), SLOW_EFFECT_DURATION, 0.5, Color(0.5, 0.8, 1.0, 1.0, 0, 0, 0))
                 entity:AddEntityFlags(EntityFlag.FLAG_ICE)

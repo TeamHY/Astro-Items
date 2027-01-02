@@ -8,6 +8,17 @@ local BLEEDING_CHANCE = 0.125
 
 local BLEEDING_DURATION = 150
 
+local bleeding = {}
+
+function Astro:TrackBleeding(entity)
+    bleeding[GetPtrHash(entity)] = entity
+end
+
+Astro:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, function()
+    bleeding = {}
+end)
+
+
 local LUCK_MULTIPLY = 1 / 40
 
 ---
@@ -63,6 +74,7 @@ Astro:AddCallback(
                             local entityData = entity:GetData()
 
                             if not entityData.BloodOfHatred then
+                                Astro:TrackBleeding(entity)
                                 entityData.BloodOfHatred = {
                                     DurationTime = entity.FrameCount + BLEEDING_DURATION
                                 }
@@ -85,14 +97,15 @@ Astro:AddCallback(
 Astro:AddCallback(
     ModCallbacks.MC_POST_UPDATE,
     function()
-        local entities = Isaac.GetRoomEntities()
-
-        for _, entity in ipairs(entities) do
-            local data = entity:GetData().BloodOfHatred
-
-            if data ~= nil and data.DurationTime <= entity.FrameCount then
+        if not next(bleeding) then return end
+        for key, entity in pairs(bleeding) do
+            local data = entity:Exists() and entity:GetData().BloodOfHatred
+            if not data then
+                bleeding[key] = nil
+            elseif data.DurationTime <= entity.FrameCount then
                 entity:ClearEntityFlags(EntityFlag.FLAG_BLEED_OUT)
                 entity:GetData().BloodOfHatred = nil
+                bleeding[key] = nil
             end
         end
     end

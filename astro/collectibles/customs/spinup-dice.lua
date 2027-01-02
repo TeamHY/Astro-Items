@@ -237,45 +237,38 @@ local curseStringTable = {
 }
 
 local spriteCache = {}
+local previews = {}
+local shopOffset, normalOffset = Vector(-22, 20), Vector(-22, 38)
 
-local function RenderCollectible(entity)
-    local nextCollectibleSubType = getSpinupResult(entity.SubType)
-    if entity.SubType == CollectibleType.COLLECTIBLE_DADS_NOTE then
-        return
-    elseif entity.SubType == Astro:GetMaxCollectibleID() then
-        nextCollectibleSubType = CollectibleType.COLLECTIBLE_SAD_ONION
-    elseif nextCollectibleSubType == nil then
-        return
-    end
-    
-    local itemConfig = Isaac.GetItemConfig():GetCollectible(nextCollectibleSubType)
-    if itemConfig ~= nil then
-        descriptor = itemConfig.GfxFileName
+Astro:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    previews = {}
+end)
 
-        local itemSprite
-        if spriteCache[descriptor] == nil then
+local function RenderCollectible(entity, maxID)
+    local id = entity.SubType
+    if id == CollectibleType.COLLECTIBLE_DADS_NOTE then return end
+    local itemSprite = previews[id]
+    if not itemSprite then
+        local nextID = id == maxID and CollectibleType.COLLECTIBLE_SAD_ONION or getSpinupResult(id)
+        local config = Isaac.GetItemConfig():GetCollectible(nextID)
+        if not config then return end
+        local descriptor = config.GfxFileName
+        itemSprite = spriteCache[descriptor]
+        if not itemSprite then
             itemSprite = Sprite()
-            itemSprite:Load("gfx/005.100_Collectible.anm2", true)
-            itemSprite:ReplaceSpritesheet(1, itemConfig.GfxFileName)
+            itemSprite:Load("gfx/005.100_Collectible.anm2", false)
+            itemSprite:ReplaceSpritesheet(1, descriptor)
             itemSprite:LoadGraphics()
             itemSprite.Color = Color(1, 1, 1, 0.45)
             itemSprite:SetFrame("Idle", 8)
             itemSprite.Scale = Vector(0.4, 0.4)
-            
             spriteCache[descriptor] = itemSprite
-        else
-            itemSprite = spriteCache[descriptor]
         end
-        
-        local adjustedPosition = Vector.Zero
-        if entity:ToPickup():IsShopItem() then 
-            adjustedPosition = entity.Position - Vector(-22, 20)
-        else
-            adjustedPosition = entity.Position - Vector(-22, 38)
-        end
-        
-        itemSprite:Render(Astro:ToScreen(adjustedPosition), Vector(0, 0), Vector(0, 0))
+        previews[id] = itemSprite
     end
+
+    local offset = entity:ToPickup():IsShopItem() and shopOffset or normalOffset
+    itemSprite:Render(Astro:ToScreen(entity.Position - offset), Vector.Zero, Vector.Zero)
 end
 
 Astro:AddCallback(
@@ -289,8 +282,9 @@ Astro:AddCallback(
         
         local pickups = Isaac.FindByType(EntityType.ENTITY_PICKUP, PickupVariant.PICKUP_COLLECTIBLE)
         if #pickups > 0 then
-            for i, entity in ipairs(pickups) do
-                RenderCollectible(entity)
+            local maxID = Astro:GetMaxCollectibleID()
+            for _, entity in ipairs(pickups) do
+                RenderCollectible(entity, maxID)
             end
         end
     end

@@ -179,6 +179,10 @@ local function ClearPending()
 end
 
 -- D6 등 기존 받침대의 변환은 리롤 연출용 엔티티 목록을 재사용해 확인한다.
+function limits.HasPending()
+    return #pending > 0
+end
+
 function limits.FinishUpdate(entities)
     if #pending == 0 then return end
     for _, entity in ipairs(entities) do

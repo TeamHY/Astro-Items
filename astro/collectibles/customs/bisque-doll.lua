@@ -34,6 +34,11 @@ Astro:AddCallback(
     end
 )
 
+local curseRooms, roomCount = {}, -1
+Astro:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    roomCount = -1
+end)
+
 Astro:AddCallback(
     ModCallbacks.MC_POST_PEFFECT_UPDATE,
     ---@param player EntityPlayer
@@ -56,8 +61,20 @@ Astro:AddCallback(
         local rooms = level:GetRooms()
         local updated = false
 
-        for i = 0, rooms.Size - 1 do
-            local room = level:GetRoomByIdx(rooms:Get(i).SafeGridIndex)
+        if roomCount ~= rooms.Size then
+            roomCount = rooms.Size
+            curseRooms = {}
+            for i = 0, roomCount - 1 do
+                local index = rooms:Get(i).SafeGridIndex
+                local room = level:GetRoomByIdx(index)
+                if room.Data and room.Data.Type == RoomType.ROOM_CURSE then
+                    curseRooms[#curseRooms + 1] = index
+                end
+            end
+        end
+
+        for _, index in ipairs(curseRooms) do
+            local room = level:GetRoomByIdx(index)
 
             if room.Data and room.Data.Type == RoomType.ROOM_CURSE and room.DisplayFlags & RoomDescriptor.DISPLAY_ICON == 0 then
                 room.DisplayFlags = room.DisplayFlags | RoomDescriptor.DISPLAY_BOX | RoomDescriptor.DISPLAY_ICON

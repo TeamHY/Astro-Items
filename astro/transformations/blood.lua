@@ -95,6 +95,7 @@ Astro:AddCallback(
 
             if entityData.TransformationBlood.Cooldown < Game():GetFrameCount() then
                 if not entityData.BloodOfHatred then
+                    Astro:TrackBleeding(entity)
                     entityData.BloodOfHatred = {
                         DurationTime = entity.FrameCount + BLEEDING_DURATION
                     }
@@ -131,6 +132,7 @@ Astro:AddCallback(
                             local entityData = entity:GetData()
 
                             if not entityData.BloodOfHatred then
+                                Astro:TrackBleeding(entity)
                                 entityData.BloodOfHatred = {
                                     DurationTime = entity.FrameCount + BLEEDING_DURATION
                                 }

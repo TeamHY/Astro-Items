@@ -386,6 +386,7 @@ Astro:AddCallback(
 Astro:AddCallback(
     ModCallbacks.MC_POST_RENDER,
     function()
+        if readyEnable < 0 and not blueshadeEnable and #snowflakes == 0 then return end
         local game = Game()
         local screenWidth = Isaac.GetScreenWidth()
         local screenHeight = Isaac.GetScreenHeight()
